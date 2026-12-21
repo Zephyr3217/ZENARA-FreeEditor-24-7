@@ -1,0 +1,14 @@
+{
+  "id": "general",
+  "description": "General-purpose content profile; current job instructions choose subject, format and style.",
+  "aspectRatio": "source",
+  "framing": "contain",
+  "captions": "only when useful and grounded in verified speech or supplied labels",
+  "rules": [
+    "Preserve originals and source mappings; create versioned drafts.",
+    "Choose pacing for the content; avoid automatic speech-gap cuts for visual action.",
+    "Use supplied assets first and readable text.",
+    "Keep one-off revisions scoped to their job.",
+    "Cloud transcription, uploads, paid generation, music rights and posting are separate choices."
+  ]
+}

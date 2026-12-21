@@ -1,0 +1,50 @@
+{
+  "classify": [
+    "gemini-4-hydrogen-low",
+    "default route"
+  ],
+  "extract": [
+    "gemini-4-hydrogen-low",
+    "default route"
+  ],
+  "summarize": [
+    "gemini-4-hydrogen-low",
+    "default route"
+  ],
+  "creative": [
+    "gemini-4-neon-medium",
+    "default route"
+  ],
+  "script": [
+    "gemini-4-neon-medium",
+    "default route"
+  ],
+  "analysis": [
+    "gemini-4-neon-medium",
+    "default route"
+  ],
+  "troubleshoot": [
+    "gemini-4-carbon-medium",
+    "default route"
+  ],
+  "complex": [
+    "gemini-4-carbon-medium",
+    "default route"
+  ],
+  "implement": [
+    "claude-sonnet-5-5-medium",
+    "default route"
+  ],
+  "refactor": [
+    "claude-sonnet-5-5-medium",
+    "default route"
+  ],
+  "review": [
+    "claude-opus-5-5-medium",
+    "default route"
+  ],
+  "architecture": [
+    "claude-opus-5-5-medium",
+    "default route"
+  ]
+}

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FreeEditor24/7 · First edit guide</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101116;--ink:#f5f5fb;--muted:#b7b8c8;--line:#30313d;--accent:#b5a0ff;--panel:#1b1c25}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}p{color:var(--muted)}strong{color:var(--ink)}button,select{font:inherit;color:inherit;cursor:pointer}
+button,a,select{touch-action:manipulation}
+button{border:1px solid var(--line);border-radius:9px;background:transparent;padding:10px 16px;font-weight:600;font-size:14px;display:inline-flex;gap:9px;align-items:center;justify-content:center}
+button:hover,select:hover{background:#272836}a{color:#c5b5ff;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fbd79a;outline-offset:4px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+.bar,.layout{width:min(1100px,91%);margin:auto}
+.bar,.row,.brand,.actions,.snippet,.choices{display:flex;align-items:center;gap:12px}
+.bar,.actions,.row{justify-content:space-between}
+.bar{min-height:78px}.brand{font-size:19px;font-weight:680;letter-spacing:-.5px}.brand span{padding-left:16px;border-left:1px solid #414250;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.1px}
+.bar button{border:0;color:#d6d5e2;font-weight:500;padding-right:0}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(35px,7vw,105px);padding:clamp(32px,6vh,65px) 0 60px}
+aside{position:sticky;top:32px;align-self:start;padding-top:4px}
+.info{display:inline-block;margin:18px 0 0;font-size:14px;font-weight:600}
+aside h2{font-size:16px;font-weight:600}
+.kicker,.num,.mini{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase}
+progress{appearance:none;display:block;border:none;background:var(--line);width:100%;height:4px;border-radius:8px;margin:15px 0 26px}
+progress::-webkit-progress-bar{background:var(--line);border-radius:8px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+progress::-moz-progress-bar{background:var(--accent)}
+nav{display:grid;gap:6px}
+nav button{justify-content:start;padding:12px;gap:14px;border:1px solid transparent;font-size:15px;font-weight:500;color:var(--muted)}
+nav b{display:grid;place-items:center;border:1px solid #414352;font-size:13px;border-radius:50%;width:29px;height:29px;flex:none}
+nav [aria-current]{color:#ece7ff;background:#242033;border-color:#403654}
+nav [aria-current] b{color:#191327;background:var(--accent);border-color:transparent}
+aside p{margin:24px 0 0;font-size:13px;padding:20px 6px 0;border-top:1px solid var(--line)}
+h1{font-size:clamp(34px,4vw,48px);line-height:1.13;letter-spacing:-1.8px;font-weight:670;margin:9px 0 12px;outline:none}
+.lead{font-size:17px;max-width:70ch;line-height:1.55}
+.art{position:relative;margin:24px 0 25px;border-radius:16px;overflow:hidden;background:#282042;border:1px solid #ffffff17}
+.art>svg{width:100%;display:block}
+.art label{position:absolute;top:16px;left:18px;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.3px;font-weight:600;text-transform:uppercase;padding:5px 10px;background:#13112299;border-radius:6px}
+.art label:before{content:"";background:#ffd29d;width:6px;height:6px;border-radius:50%}
+.track{background:#20202d;padding:9px;display:grid;gap:4px;position:relative}
+.film{height:22px;display:flex;gap:4px}.film i{flex:2;display:block;background:repeating-linear-gradient(90deg,transparent 0 34px,#170e3233 34px 36px),linear-gradient(160deg,#f8b883,#b16b92 45%,#603f87);border-radius:4px}
+.film i+i{flex:3;background-color:#937bd7;background-blend-mode:soft-light}.film i:last-child{flex:1.5;background-color:#fa9b68}
+.track svg{height:14px;width:100%;background:#233d44;border-radius:3px}
+.track:after{content:"";position:absolute;top:2px;bottom:0;left:41%;width:2px;background:#fff}
+.track:before{content:"";position:absolute;top:0;left:calc(41% - 5px);width:12px;height:9px;background:white;clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%)}
+h3,.label{font-size:17px;font-weight:620;letter-spacing:-.2px}
+.choices{margin:12px 0 15px;align-items:stretch}
+.choices button{flex:1;padding:14px;justify-content:start;font-size:15px;gap:12px;line-height:1.35;text-align:left}
+.choices button[aria-pressed=true]{border-color:var(--accent);background:#27223a}
+.choices button[aria-pressed=true]:after{content:"✓";color:var(--accent);margin-left:auto}
+.choices small{font-weight:400;font-size:13px;color:var(--muted);display:block;margin-top:3px}
+.choices svg{width:24px;flex:none;color:#c1acf9}
+.actions{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+.primary{color:#19142b;background:var(--accent);border:0;font-size:15px;min-height:46px;padding:10px 19px}.primary:hover{background:#cabdfe}
+.primary:after{content:"→";font-size:20px;font-weight:400;line-height:1}
+#back{border-color:transparent;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:23px;padding:0;margin:26px 0}
+.steps li{counter-increment:s;position:relative;padding-left:42px}
+.steps li:before{content:counter(s);font:600 14px/30px system-ui;color:#d2c5ff;background:#2a243d;border-radius:8px;position:absolute;left:0;top:0;width:30px;text-align:center}
+.steps p,details p,dialog p{margin-top:5px}
+code{color:#e7e0ff;font:14px/1.6 Consolas,ui-monospace,monospace;overflow-wrap:anywhere;background:#22222e;padding:2px 5px;border-radius:4px}
+.snippet{justify-content:space-between;border-radius:10px;margin-top:10px;padding:10px 11px 10px 15px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.snippet code{padding:0;background:none;color:#eeeafa;white-space:pre-wrap}
+.snippet button{padding:6px 10px;background:#30303f;font-size:13px;flex:none}
+.snippet button:hover{background:#414052}
+.note,details{padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.note{border-left:3px solid var(--accent);background:#1a1825;color:#d0cbe3;font-size:15px}
+details summary{cursor:pointer;font-weight:600}
+select{display:block;width:100%;padding:10px 14px;border:1px solid #504765;background:var(--panel);border-radius:8px;margin-top:10px}
+dialog{width:min(540px,92vw);border:1px solid #454456;background:#171821;color:var(--ink);border-radius:14px;padding:24px}
+dialog::backdrop{background:#07080ec9}dialog h2{font-size:22px}
+#msg{color:#e8defd;font-size:14px;font-weight:600}
+#msg:not(:empty){padding-top:6px}
+@media(max-width:850px){
+.layout{display:block;padding-top:22px}aside{position:static;margin:0 0 27px;padding:0}aside p{display:none}
+progress{margin:10px 0 13px}nav{display:flex;justify-content:space-between;gap:3px}
+nav button{padding:6px;justify-content:center;flex:1}nav span{display:none}
+nav b{border:0}.bar{min-height:65px}.art{margin:18px 0}
+}
+@media(max-width:560px){
+.brand span{display:none}.brand{font-size:17px;gap:8px}.choices{display:grid;gap:9px}.choices button{padding:12px}
+.bar button{font-size:13px;padding-left:5px;gap:7px}
+h1{font-size:34px}.lead{font-size:16px}.steps li{padding-left:34px}.steps li:before{width:25px;line-height:26px}
+.art>svg{width:140%;margin-left:-20%}.art label{display:none}.actions button{padding:10px;font-size:14px}
+.snippet{flex-direction:column;align-items:flex-start;gap:8px}.snippet button{align-self:end}.snippet code{font-size:13px;max-width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true"><path fill="#b49aff" d="M2 4H36L27 13H2ZM36 25H12L2 34H36Z"/><path fill="#e5dbff" d="M2 30 26 8h6L8 30Z"/></svg>FreeEditor24/7 <span>ZENARA Studio</span></div>
+<button id="help"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 16v2"/></svg>Get help</button></div></header>
+<div class="layout">
+<aside><div class="row"><h2>First edit guide</h2><span class="num" id="count">01 / 06</span></div>
+<progress max="6" value="1" aria-label="Current guide step"></progress>
+<nav aria-label="Guide steps"></nav>
+<a class="info" href="INFORMATION.html">INFORMATION · Editing options ↗</a>
+<p>This guide runs in your browser. Copy commands into your terminal to run them. Your media stays out of the guide.</p>
+</aside>
+<main>
+<noscript>Enable JavaScript for the walkthrough or open README.md in a text editor for the full instructions.</noscript>
+<section data-name="Start here">
+<div class="kicker">Welcome to FreeEditor</div>
+<h1>Your first edit</h1>
+<p class="lead">Start with a clip, a layered stickman or a 3D cartoon. Follow the steps to set up Studio, preview and revise your project.</p>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 900 236" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#534589"/><stop offset=".38" stop-color="#cf798b"/><stop offset=".68" stop-color="#ffb573"/><stop offset="1" stop-color="#ffd49c"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#f9b481"/><stop offset=".55" stop-color="#ae7390"/><stop offset="1" stop-color="#444274"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffdc97"/><stop offset="1" stop-color="#fd8660" stop-opacity="0"/></radialGradient>
+<path id="pine" d="M0 0 -4 16 -2 15 -8 27 -4 25 -11 39 -5 36 -14 53 -7 48 -16 64 -1 60 0 70 2 60 16 65 6 48 13 51 5 36 11 39 4 25 8 28 2 14 4 16Z"/>
+<g id="woods"><use href="#pine" transform="translate(0 21)scale(.72)"/><use href="#pine" x="13"/><use href="#pine" transform="translate(25 14)scale(.82)"/><use href="#pine" transform="translate(39 29)scale(.57)"/><use href="#pine" transform="translate(48 9)scale(.95)"/></g>
+</defs>
+<rect width="900" height="236" fill="url(#sky)"/><ellipse cx="523" cy="120" rx="238" ry="166" fill="url(#glow)"/>
+<circle cx="523" cy="110" r="48" fill="#ffedb3"/>
+<path fill="#f6b999" opacity=".52" d="M216 66 295 61 306 57 351 59 398 68ZM571 57 633 50 651 47 703 50 780 58ZM352 98 439 91 511 98ZM552 87 635 82 706 88Z"/>
+<path fill="#b96179" d="M0 104 124 50 296 125 356 110 369 113 421 99 491 133 551 130 625 91 636 93 708 56 900 100V177H0Z"/>
+<path fill="#83557e" d="M0 81 154 43 213 80 244 75 355 136 385 134 457 155 560 140 638 118 688 83 719 86 806 26 840 39 900 0V181H0Z"/>
+<path fill="#ec9591" d="m154 43 59 37-30-5-14 4-12-21-30 17ZM806 26 760 85 787 65 804 62 814 44 840 39Z"/>
+<path fill="#534476" d="M0 36 78 72 115 66 226 117 264 111 335 152 470 174 586 163 690 119 760 112 827 67 900 55V198H0Z"/>
+<rect y="169" width="900" height="67" fill="url(#lake)"/>
+<path fill="#ffdea0" d="M477 169H572L515 174 566 177 485 179 540 181 496 183 552 187 469 188 519 186 471 181 509 178 481 175 503 174ZM495 194H565L518 198 545 203 470 201 517 199ZM451 212H535L570 216 501 214Z"/>
+<g fill="#302d57"><path d="M0 99 175 139 313 151 390 174 319 179 197 175 0 198ZM900 99 739 143 648 164 592 174 900 185Z"/>
+<use href="#woods" transform="translate(0 56)"/><use href="#woods" transform="translate(61 82)"/><use href="#woods" transform="translate(112 102)scale(.78)"/><use href="#woods" transform="translate(154 107)scale(.66)"/><use href="#woods" transform="translate(191 116)scale(.5)"/><use href="#woods" transform="translate(224 120)scale(.52)"/>
+<use href="#woods" transform="translate(306 135)scale(.39)"/><use href="#woods" transform="translate(338 149)scale(.27)"/><use href="#woods" transform="translate(675 134)scale(.45)"/><use href="#woods" transform="translate(705 113)scale(.61)"/><use href="#woods" transform="translate(743 89)scale(.84)"/><use href="#woods" transform="translate(776 53)scale(1.16)"/></g>
+<g transform="translate(255 112)"><path d="M0 43V18L15 2 51 17V45" fill="#251f3b"/><path d="M15 2H42L58 19H30Z" fill="#744361"/><path fill="#ffbc61" d="M9 21H19V32H9ZM33 24H40V31H33ZM44 24H49V31H44Z"/><path stroke="#332947" stroke-width="2" fill="none" d="M-4 20 15 1 32 20H59M14 21V33M8 27H19"/><path d="M34 10V-2H39V14" fill="#312944"/></g>
+<path d="M393 69q7 0 10 5 2-6 11-8M422 57q5-1 8 3 2-4 8-6M435 77q6 0 9 4 3-6 9-6" fill="none" stroke="#4a3555" stroke-width="2" stroke-linecap="round"/>
+<g fill="#17192f"><path d="M0 151 214 195 302 204 426 236H0ZM900 151 781 175 751 194 656 211 595 236H900Z"/>
+<use href="#woods" transform="translate(0 15)scale(2.4)"/><use href="#woods" transform="translate(114 87)scale(1.65)"/><use href="#woods" transform="translate(189 134)scale(1.1)"/><use href="#woods" transform="translate(225 164)scale(.77)"/>
+<use href="#woods" transform="translate(703 162)scale(.83)"/><use href="#woods" transform="translate(750 116)scale(1.25)"/><use href="#woods" transform="translate(803 25)scale(2.55)"/></g>
+</svg>
+<label>Sample timeline</label>
+<div class="track"><div class="film"><i></i><i></i><i></i></div><svg id="wave" viewBox="0 0 800 20" preserveAspectRatio="none" stroke="#70cfcb" stroke-width="2"></svg></div>
+</div>
+<h3>How would you like to work?</h3>
+<div class="choices" aria-label="Editing mode">
+<button data-mode="assistant" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3h16v13H10l-6 5zM8 8h8M8 12h5"/></svg><span>With an assistant<small>Get one step at a time</small></span></button>
+<button data-mode="manual" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><span>Terminal only<small>Follow copyable commands</small></span></button></div>
+<p class="assistant">Open this folder in a compatible assistant and say <strong>“idk what to do”</strong> or <strong>“I don't have any idea what to do.”</strong> The First edit guide appears in chat. Your assistant checks your tools and helps set up Studio, one step at a time.</p>
+<p class="manual">You’ll use a text file to choose shots, titles and sound. No assistant account is required for this path.</p>
+</section>
+<section data-name="Get the tools" hidden>
+<div class="kicker">One-time installation</div><h1>Get the tools</h1>
+<p class="lead">Extract the full download. Open a terminal in the folder containing <code>editor.mjs</code>. Use Command Prompt on Windows or Terminal on macOS or Linux.</p>
+<ol class="steps">
+<li><h3>Check the basics</h3><p>Install <a href="https://nodejs.org/" target="_blank" rel="noreferrer">Node.js</a> 22.12 or newer with npm, <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">Git</a>, and <a href="https://ffmpeg.org/download.html" target="_blank" rel="noreferrer">FFmpeg</a> with FFprobe. Keep the two media tools together. You can extract their folder into <code>.tools</code> here. Reopen your terminal after installation.</p>
+<pre>node --version
+npm --version
+git --version</pre></li>
+<li><h3>Prepare the editing engine</h3><p>These commands download third-party software. Review the source and license before proceeding. Run one line at a time, in order. Stop if a command fails. Skip this step if your engine is already set up.</p>
+<pre>git clone --no-checkout https://github.com/nateherkai/herk-edit-kit.git audit-sources/herk-edit-kit</pre><pre>git -C audit-sources/herk-edit-kit checkout --detach 10511e5af86fc47756ea89803b397422e2d89284</pre><pre>npm --prefix audit-sources/herk-edit-kit ci --include=dev --ignore-scripts --no-audit --no-fund</pre>
+<p>Use a fresh engine folder. The npm command replaces its installed dependencies using the pinned lockfile.</p></li>
+<li><h3>Add the preview browser</h3><p>Already have Chrome Headless Shell? Keep its executable path for the next step. Otherwise this command downloads the browser into <code>.tools</code>.</p><pre>node audit-sources/herk-edit-kit/node_modules/@puppeteer/browsers/lib/main-cli.js install chrome-headless-shell@152.0.7928.2 --path .tools/browser</pre></li>
+</ol>
+<p class="note">Already have these tools? Skip downloads and run <code>node editor.mjs setup --check</code> for a local check.</p>
+</section>
+<section data-name="Set up Studio" hidden>
+<div class="kicker">Your workspace</div><h1>Set up Studio</h1>
+<p class="lead">Link FreeEditor to your tools and choose a private home for your video files.</p>
+<ol class="steps">
+<li><h3>Start the local setup</h3><pre>node editor.mjs setup</pre><p>Press Enter to accept each suggested path or paste the full path to a trusted executable. For a missing tool, see step 2. The setup command never installs software.</p></li>
+<li><h3>Choose your media folder</h3><p>Use a dedicated location outside this repository and cloud sync. Check the paths and type <code>y</code> when asked to save. Studio writes <code>editor.local.json</code> locally. Keep it private.</p></li>
+<li><h3>Look for “Setup ready”</h3><p>Keep the printed inbox location. <strong>inbox</strong> holds your originals, <strong>projects</strong> holds editable copies, and <strong>outbox</strong> receives MP4 exports. <strong>Characters</strong> stores reusable models and reference images. The <strong>sounds</strong> and <strong>profiles</strong> folders are optional storage for your materials.</p></li>
+</ol>
+<p class="note">If you see FIX, ask your assistant to help with that item and check again in chat. Existing settings are preserved. This offline page cannot inspect your computer.</p>
+</section>
+<section data-name="Create an edit" hidden>
+<div class="kicker">First project</div><h1>Create an edit</h1>
+<p class="lead assistant">Open the full FreeEditor folder in your assistant. Give it access to the local files and terminal only if you trust the workspace.</p>
+<p class="lead manual">Follow these commands for a single clip with its original sound. Run each one from the editor folder.</p>
+<details id="animation"><summary>Animate a stick figure with Mode B</summary>
+<p>The presenter and the light bulb are separate layers. You can move just the bulb. Studio plays a video of the scene while your original stays editable.</p>
+<div class="assistant"><p>Copy this into your assistant. If you have a project, add its name.</p>
+<pre>I don't have any idea what to do. Help me make a Mode B stickman animation one step at a time. Check where I left off first.</pre></div>
+<div class="manual"><p>After setup, create a silent starter scene called spark. Skip the first command if you are returning. Replace spark with your project name.</p>
+<pre>node mode-b.mjs start spark</pre>
+<pre>node mode-b.mjs layers spark --shot 1</pre></div>
+<p>Continue in <a href="MODE-B.md" target="_blank" rel="noopener">MODE-B.md</a> in this folder. It covers recording your line, adding motion and checking a still with the optional local engine before you request a video sample.</p>
+<p>Only have a finished MP4? Use the normal clip steps below. A video alone cannot restore the original layers.</p>
+</details>
+<details id="animation3d"><summary>Make a 3D cartoon with Scout and Pip · Mode C</summary>
+<p>A stickman releases a firefly. A chicken jumps to catch it. Try this three-second scene without any footage. You’ll need Blender for this option only.</p>
+<div class="assistant"><p>Send this in chat. Include a saved name if you have one.</p>
+<pre>idk what to do. Help me make the 3D stickman and chicken cartoon with Mode C. Check Blender first and ask before installing anything.</pre></div>
+<div class="manual"><p>After Studio setup, check Blender. When ready, create meadow once, then look at a still. Use status instead of start to return to a saved scene.</p>
+<pre>node mode-c.mjs doctor</pre>
+<pre>node mode-c.mjs start meadow</pre>
+<pre>node mode-c.mjs frame meadow --at 2</pre></div>
+<p>Change the characters in Blender and cut the video in Studio. Follow <a href="MODE-C.md" target="_blank" rel="noopener">MODE-C.md</a> for poses, the moving preview and finishing.</p>
+</details>
+<details id="characters"><summary>Save a 3D character and reuse it in another video</summary>
+<p>Start with a description, a trusted Blender model or the waving robot. The library keeps the editable design and makes front and side pictures. Each new project gets its own copy.</p>
+<div class="assistant"><pre>Help me with my 3D character. Check my saved designs first. I want to keep the same look across videos.</pre></div>
+<div class="manual"><p>Check the list. If blossom is new, save the robot once. Skip the save command when returning.</p>
+<pre>node mode-c.mjs characters</pre>
+<pre>node mode-c.mjs save-character blossom --design robot --color berry</pre>
+<pre>node mode-c.mjs start hello --character blossom --motion hop</pre></div>
+<p>See <a href="CHARACTERS.md" target="_blank" rel="noopener">CHARACTERS.md</a> to bring a model, check its default picture and choose a different motion.</p>
+</details>
+<details id="options"><summary>Editing options · motion, layers, audio and captions</summary>
+<p>In chat, say “Open INFORMATION” or choose Options from the setup guide. Try “At 00:02, ease into a close-up and lower the music under the voice.”</p>
+<pre>node editor.mjs options</pre><p><a href="INFORMATION.html">Browse all options and 3D workflows</a> or open the <a href="EDIT-OPTIONS.md" target="_blank" rel="noopener">options guide</a> for timed layers, clip effects and private review notes.</p></details>
+<details id="team"><summary>Continue with another assistant · Orchestra 1.2</summary>
+<p>Save a Studio edit’s goals and decisions. The next assistant can see what’s left and claim the same project. You decide when to switch. You can also keep one assistant throughout.</p>
+<div class="assistant"><pre>Show me how to use Orchestra for this edit. Check for saved work first. Keep external workers off.</pre></div>
+<div class="manual"><p>Check the optional scheduler. You can do manual handoffs even without Python.</p><pre>node orchestra.mjs doctor</pre></div>
+<p>Begin with an editable Studio project. See <a href="ORCHESTRA.md" target="_blank" rel="noopener">ORCHESTRA.md</a> for a worked handoff and optional specialist tasks. The package includes no AI accounts.</p>
+</details>
+<ol class="steps assistant">
+<li><h3>Ask for a first step</h3><p>No file or plan yet? Send this message in the assistant chat, then answer one question at a time.</p><pre>I don't have any idea what to do.</pre>
+<p>It can start from a clip, recording, idea or previous project. If needed, select <code>$video-editor</code> or ask it to read <code>.agents/skills/video-editor/SKILL.md</code> and follow “Guided conversation.”</p></li>
+<li><h3>Or start with a video you have</h3><p>Copy a short MP4 into the inbox as <code>clip.mp4</code>. Choose a shape below to customize your message.</p></li></ol>
+<div class="manual"><h3 style="margin-top:24px">1. Copy an MP4 into the inbox as clip.mp4</h3><p>Check its length, size and audio. The source stays intact.</p><pre>node editor.mjs inspect clip.mp4</pre></div>
+<label class="label" for="format" style="display:block;margin-top:22px">Output shape</label>
+<select id="format"><option value="16:9">Landscape · 16:9 · 1920 × 1080</option><option value="9:16">Portrait · 9:16 · 1080 × 1920</option><option value="1:1">Square · 1:1 · 1080 × 1080</option></select>
+<div class="assistant"><pre id="brief"></pre><p class="note">Agree on the main moment, length, framing and audio. Ask to see the plan before editing. The assistant is separate software. Its own privacy policy and service requirements apply.</p></div>
+<div class="manual"><h3 style="margin-top:20px">2. Create your project</h3><pre id="create"></pre><p>Use a new name if <code>first-cut</code> already exists. Use that same name in later commands.</p><h3 style="margin-top:20px">3. Choose your cuts</h3><p>Open <code>projects/first-cut/plan.json</code> in your media folder. Leave it unchanged for the whole clip, or set the first clip’s start and end in seconds within the source. Save it, then build your editable timeline.</p><pre>node compose.mjs first-cut</pre></div>
+</section>
+<section data-name="Preview & revise" hidden>
+<div class="kicker">Review the draft</div><h1>Preview &amp; revise</h1>
+<p>ZENARA Studio 24/7 uses <a href="https://github.com/heygen-com/hyperframes" rel="noopener noreferrer" target="_blank">HyperFrames by HeyGen and contributors</a>. See <a href="INFORMATION.html#credits">all credits</a>.</p>
+<p class="lead">Preview plays an editable project locally. It does not create an MP4 or spend an export attempt.</p>
+<ol class="steps">
+<li><h3>Check the edit</h3><div class="assistant"><p>Once you like the plan, ask your assistant to create and check the preview.</p><pre>Build the agreed edit. Run the checks and share the verified Studio preview link. Stop before export.</pre></div>
+<div class="manual"><p>Check for problems, then run the preview server. Leave that terminal open.</p><pre>node check.mjs first-cut</pre><pre>node preview.mjs first-cut</pre><p>In a second terminal in the same editor folder, run the next line. Look for <code>previewVerified</code> set to true and open the returned link.</p><pre>node production.mjs verify first-cut</pre></div></li>
+<li><h3>Play and listen</h3><p>Check the opening and ending, jump to a cut, and listen for audio gaps. Make sure titles are readable. Use the <a href=".agents/skills/video-editor/assets/style-preview.html" target="_blank" rel="noopener">local style preview</a> to compare fonts and sizes. It never edits the project.</p></li>
+<li><h3>Make one change</h3><div class="assistant"><p>Give a timestamp and name what should stay the same.</p><pre>At 00:02, shorten the title to “Day one”. Keep the original sound and cuts. Show me the revised preview.</pre></div>
+<div class="manual"><p>Stop the server with Ctrl+C. Edit the same plan, save it and rebuild. Studio archives the previous generated version. Repeat the checks above. Preserve custom HTML separately.</p><pre>node compose.mjs first-cut --revise</pre></div></li>
+</ol>
+<details><summary>What else can I make?</summary><p>Ask for a narrated sequence with matching visuals, timed captions from verified words, a title animation or a comparison using your own assets. These need custom work by an assistant or an HTML author. The basic composer handles cuts, titles, labels, framing and sound.</p></details>
+</section>
+<section data-name="Export & return" hidden>
+<div class="kicker">Delivery</div><h1>Export &amp; return</h1>
+<p class="lead">You decide when to make the final MP4. A preview is enough if you want to keep editing.</p>
+<ol class="steps">
+<li><h3>Finish your review first</h3><p>Check the complete timeline and audio. Stop the preview with Ctrl+C when finished. Use the managed render command to keep versioned outputs.</p></li>
+<li><h3>Authorize the export</h3>
+<p class="assistant">When you’re satisfied, explicitly ask the assistant to export this project as a high-quality final MP4. Ask it to check the resulting file and show you its location. Exporting and posting are separate decisions.</p>
+<div class="manual"><p>Only when ready, replace REQUEST with your actual export decision in quotes. Run once. The request is recorded locally. Use your own project name if different.</p><code>node editor.mjs render first-cut --quality high --final --render-authorization "REQUEST"</code></div>
+<p class="note">A failed or interrupted render counts as an attempt. Any retry or extra render needs a new explicit decision. Review the error before trying again.</p></li>
+<li><h3>Find your work again</h3><p>Open <code>outbox</code> in your media folder and look under the project name. Play the actual MP4 before sharing. Keep the original file and the full editable project.</p><p class="assistant">Next time, open the same folder and ask your assistant to continue the named project from its latest saved plan.</p><div class="manual"><pre>node editor.mjs status first-cut</pre><pre>node editor.mjs coach first-cut</pre></div></li>
+</ol>
+<p>Read <strong>README.md</strong> in your download for more features, including narration, project checkpoints and technical quality checks.</p>
+</section>
+<div class="actions"><button id="back">← Back</button><button class="primary" id="next">Get the tools</button></div>
+</main></div>
+<dialog aria-labelledby="help-title"><div class="row"><h2 id="help-title">Get help</h2><button id="close">Close</button></div>
+<details open><summary>How do I talk to FreeEditor?</summary><p>Open the extracted editor folder in a compatible coding assistant. Say “I don't have any idea what to do.” If it misses the instructions, ask it to read the video-editor skill in AGENTS.md. This page has no built-in chat. With no assistant, run <code>node editor.mjs coach</code> for the next step.</p></details>
+<details><summary>My terminal cannot find a command</summary><p>Check Node and Git, restart your terminal and open the folder containing editor.mjs. On Windows try Command Prompt instead of PowerShell if npm scripts are blocked.</p></details>
+<details><summary>Setup reports a problem</summary><p>Run <code>node editor.mjs setup --check</code>. Restore any moved tools or correct the paths in your own editor.local.json. Preserve your media folder. Avoid sharing private logs.</p></details>
+<details><summary>Preview does not open</summary><p>Keep the preview terminal running. Try <code>--port 3020</code> on both preview and verify if the default port is occupied. Use the local link on the same computer.</p></details>
+</dialog>
+<div id="msg" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const sections=[...document.querySelectorAll('main section')], nav=document.querySelector('nav');
+let current=0,timer;
+const names=sections.map(s=>s.dataset.name);
+const setMode=mode=>{
+  for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(mode===button.dataset.mode));
+  for(const part of document.querySelectorAll('.manual,.assistant'))part.hidden=!part.classList.contains(mode);
+};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+setMode('assistant');
+function openStep(index,move=true){
+  current=index;
+  sections.forEach((section,i)=>{
+    section.hidden=i!==index;
+    if(i===index)nav.children[i].setAttribute('aria-current','step');
+    else nav.children[i].removeAttribute('aria-current');
+  });
+  $('count').textContent='0'+(index+1)+' / 06';
+  document.querySelector('progress').value=index+1;
+  $('back').style.visibility=index?'visible':'hidden';
+  $('next').textContent=names[index+1]||'Back to start';
+  if(move){
+    const heading=sections[index].querySelector('h1');
+    heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0);
+  }
+}
+names.forEach((name,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<b>'+(i+1)+'</b><span>'+name+'</span>';
+  b.setAttribute('aria-label','Step '+(i+1)+', '+name);
+  b.onclick=()=>openStep(i);
+  nav.append(b);
+});
+$('next').onclick=()=>openStep((current+1)%sections.length);
+$('back').onclick=()=>openStep(Math.max(0,current-1));
+$('help').onclick=()=>document.querySelector('dialog').showModal();
+$('close').onclick=()=>document.querySelector('dialog').close();
+for(const item of document.querySelectorAll('pre')){
+  const box=document.createElement('div'),code=document.createElement('code'),copy=document.createElement('button');
+  box.className='snippet';code.textContent=item.textContent;if(item.id)code.id=item.id;
+  copy.textContent='Copy';
+  copy.onclick=async()=>{
+    clearTimeout(timer);
+    box.after($('msg'));
+    try{await navigator.clipboard.writeText(code.textContent);$('msg').textContent='Copied to clipboard'}
+    catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);$('msg').textContent='Text selected. Use your device’s Copy command.'}
+    timer=setTimeout(()=>$('msg').textContent='',3200);
+  };
+  box.append(code,copy);item.replaceWith(box);
+}
+$('format').onchange=()=>{
+  const ratio=$('format').value;
+  $('brief').textContent='Use the video-editor skill to plan a '+ratio+' edit of clip.mp4 from my inbox. Keep the full frame and original sound. Guide me one step at a time and wait for my approval before editing.';
+  $('create').textContent='node editor.mjs new first-cut --source clip.mp4 --format '+ratio;
+};
+$('format').onchange();
+let lines='';
+for(let i=2;i<800;i+=4){const a=1+Math.abs(Math.sin(i*0.21)*Math.cos(i/24))*8;lines+='M'+i+' '+(10-a)+'v'+2*a}
+$('wave').innerHTML='<path d="'+lines+'"/>';
+openStep(0,false);
+</script>
+</body></html>

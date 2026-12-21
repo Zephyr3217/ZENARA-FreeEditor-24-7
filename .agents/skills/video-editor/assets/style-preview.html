@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreeEditor24/7 · Style preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141820;color:#edf1f7;font:16px system-ui}main{max-width:1200px;margin:auto;padding:24px}h1{font-size:26px}section{display:flex;gap:18px;flex-wrap:wrap}label{display:grid;gap:5px;margin:10px 0}input,select,button{min-width:0;max-width:100%;font:inherit;padding:7px}aside{min-width:0;max-width:100%}canvas{width:100%;height:auto;background:#28334b;border:1px solid #62738e}.view{flex:1;min-width:0}small{color:#b6c7db}button{cursor:pointer}p{line-height:1.5}
+</style>
+<main><h1>FreeEditor24/7 · Style preview</h1><p>Try exact sizes against a local image or extracted footage frame. All sizes use native canvas pixels. This preview scales to your window; it does not change an edit or record approval.</p>
+<section><aside>
+<label>Canvas<select id="format"><option value="1920,1080">1920 × 1080 · Landscape</option><option value="1080,1920">1080 × 1920 · Portrait</option><option value="1080,1080">1080 × 1080 · Square</option></select></label>
+<label>Local background or footage frame<input id="image" type="file" accept="image/*"></label>
+<label>Font family<select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>sans-serif</option></select></label><small>Uses locally available fonts; verify the chosen font before export.</small>
+<label>Weight<select id="weight"><option value="700">Bold · 700</option><option value="400">Regular · 400</option></select></label>
+<label>Caption size · px<input id="size" type="number" min="12" max="160" value="48"></label>
+<label>Title size · px<input id="titleSize" type="number" min="12" max="220" value="72"></label>
+<label>Detail size · px<input id="detailSize" type="number" min="12" max="160" value="32"></label>
+<label>Text color<input id="color" type="color" value="#ffffff"></label>
+<label>Text outline · px<input id="outline" type="number" min="0" max="12" value="3"></label>
+<label>Frame color<input id="border" type="color" value="#e9bd60"></label>
+<label>Frame thickness · px<input id="borderWidth" type="number" min="0" max="30" value="6"></label>
+<label>Sample caption<input id="caption" value="A quiet morning by the lake." maxlength="180"></label>
+<button id="export">Download chosen values</button>
+</aside><div class="view"><canvas id="canvas" width="1920" height="1080" aria-label="Full canvas style preview"></canvas><p id="legend"></p><small>Compare sizes by changing the caption number. For approval, use your project’s actual frame and also inspect a full-resolution result.</small></div></section></main>
+<script>
+const $=id=>document.getElementById(id), c=$('canvas'),ctx=c.getContext('2d'); let bg;
+function values(){return {schemaVersion:1,status:'draft',canvas:{width:c.width,height:c.height},visual:{fontFamily:$('font').value,fontWeight:Number($('weight').value),captions:{sizePx:Number($('size').value),lineHeight:1.2,color:$('color').value,outlinePx:Number($('outline').value),outlineColor:'#000000'},title:{sizePx:Number($('titleSize').value)},details:{sizePx:Number($('detailSize').value)},frame:{border:{color:$('border').value,widthPx:Number($('borderWidth').value)}}}}}
+function text(s,x,y,size,max){ctx.font=`${$('weight').value} ${size}px ${$('font').value}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#000';ctx.lineWidth=Number($('outline').value)*2;ctx.fillStyle=$('color').value;const words=s.split(' ');let line='',lines=[];for(const w of words){const next=line?line+' '+w:w;if(ctx.measureText(next).width>max&&line){lines.push(line);line=w}else line=next}if(line)lines.push(line);lines.forEach((l,i)=>{const py=y+(i-(lines.length-1)/2)*size*1.2;if(ctx.lineWidth)ctx.strokeText(l,x,py);ctx.fillText(l,x,py)})}
+function draw(){[c.width,c.height]=$('format').value.split(',').map(Number);const w=c.width,h=c.height;ctx.fillStyle='#28334b';ctx.fillRect(0,0,w,h);if(bg){const r=Math.min(w/bg.width,h/bg.height);ctx.drawImage(bg,(w-bg.width*r)/2,(h-bg.height*r)/2,bg.width*r,bg.height*r)}const bw=Number($('borderWidth').value);ctx.strokeStyle=$('border').value;ctx.lineWidth=bw;if(bw)ctx.strokeRect(w*.04,h*.04,w*.92,h*.92);text('YOUR VIDEO TITLE',w/2,h*.16,Number($('titleSize').value),w*.85);text('Location or detail',w/2,h*.72,Number($('detailSize').value),w*.85);text($('caption').value,w/2,h*.85,Number($('size').value),w*.85);$('legend').textContent=`${w} × ${h} canvas · captions ${$('size').value}px · title ${$('titleSize').value}px · details ${$('detailSize').value}px`}
+document.querySelectorAll('input:not([type=file]),select').forEach(el=>el.addEventListener('input',draw));$('image').addEventListener('change',()=>{const f=$('image').files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{bg=im;URL.revokeObjectURL(url);draw()};im.src=url});$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(values(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='style-settings-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};draw();
+</script></html>

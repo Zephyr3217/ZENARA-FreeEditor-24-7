@@ -1,0 +1,13 @@
+{
+  "max_calls": 2,
+  "max_seconds": 60,
+  "max_prompt": 3000,
+  "token_budget": 26000,
+  "reserve": 12000,
+  "quota_ttl": 300,
+  "five_hour_floor": 25,
+  "weekly_floor": 25,
+  "parallel": 1,
+  "max_tasks": 24,
+  "manual_retries": 1
+}

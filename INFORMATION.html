@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>INFORMATION · FreeEditor 24/7</title>
+<link rel="icon" href="lib/zenara-icon.svg">
+<style>
+:root{color-scheme:dark;--cyan:#58ebc4;--muted:#bdbfc2;--line:#303233;--blue:#10332c;--panel:#18191a}
+*{box-sizing:border-box}body{margin:0;background:#0c0d0d;color:#ffffff;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+a{color:var(--cyan);text-underline-offset:.25em}a:hover{color:white}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #ffcf83;outline-offset:4px}
+main,.bar{width:min(980px,91%);margin:auto}header{border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.find,summary,nav{display:flex;align-items:center;gap:12px}.bar,.tools{justify-content:space-between;flex-wrap:wrap}
+.bar{padding:18px 0;font-size:15px}.brand{font-weight:700;letter-spacing:.1px}.brand img{width:31px;height:31px}
+main{padding:clamp(28px,5vw,58px) 0 52px}
+h1,h2,p,dl{margin:0}h1{font-size:clamp(29px,4.5vw,42px);letter-spacing:-.03em;line-height:1.18;margin-bottom:14px;text-wrap:balance}
+.number,.example b{font-size:14px;line-height:1.45;color:var(--cyan);font-weight:600}
+.number{font-variant-numeric:tabular-nums}
+.lead{max-width:74ch;color:var(--muted);font-size:17px}.lead strong{color:white}nav{margin:24px 0 26px;flex-wrap:wrap;gap:9px}
+nav a,button{border:1px solid #38393a;border-radius:8px;padding:7px 12px;text-decoration:none;font-size:14px;background:var(--panel)}
+button:hover,nav a:hover{background:var(--blue);border-color:var(--cyan)}
+.find{padding:9px 14px;flex:1;min-width:0;background:#090a0a;border-radius:10px;border:1px solid #434647;color:var(--muted)}
+.find input{background:none;border:0;min-width:0;width:100%;color:white}.find input:focus{outline:0}.find:focus-within{border-color:var(--cyan)}
+#count{font-size:14px;color:var(--muted);margin:12px 0 16px}
+details{scroll-margin-top:15px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:10px 0;overflow:hidden}
+details[open]{border-color:#296755}summary{list-style:none;padding:18px 23px;gap:19px;font-weight:640;font-size:19px;line-height:1.4}
+summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{background:#12241f}
+summary:after{content:'+';font:24px/1 system-ui;color:var(--cyan);margin-left:auto}details[open] summary:after{content:'−'}
+small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px}.body{padding:4px 24px 23px}
+dl{display:grid;grid-template-columns:22% 1fr}dt,dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}dt{padding-right:12px;font-weight:600}dd{color:#d2d5d5}
+.example{margin-top:18px;padding:14px 17px;background:#101716}
+.example p{margin:5px 0 12px}.example button{color:var(--cyan);padding:5px 11px}
+footer{margin-top:35px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted)}
+footer h2{font-size:23px;color:white;margin:0 0 9px}footer ul{padding-left:19px}footer li{margin:5px 0}footer nav{margin:12px 0 25px}
+[hidden]{display:none!important}
+@media(max-width:650px){.bar{font-size:14px}.brand{gap:7px}.brand img{width:26px;height:26px}.lead{font-size:16px}.find{flex-basis:100%}nav{gap:7px}nav a{padding:6px 9px}
+summary{font-size:17px;gap:11px;padding:15px}.body{padding:4px 16px 17px}dl{display:block}dt{padding:13px 0 3px;border:0}dd{padding:0 0 13px}}
+@media print{body,details,summary,.example,details[open] summary{color:#111!important;background:white!important}*{color:#111!important}nav,.tools,button,#count{display:none}details{overflow:visible}dt,dd{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><div class="brand"><img src="lib/zenara-icon.svg" alt="">ZENARA Studio 24/7</div><a href="START-HERE.html">First edit guide →</a></div></header>
+<main>
+<h1>FreeEditor 24/7 editing guide</h1>
+<p class="lead">Say <strong>“Open INFORMATION”</strong> in chat or choose <strong>Options</strong> during setup. Project controls are available in Studio or the edit plan. Custom work uses scene code. Pencil Park and Button Bay are fictional examples.</p>
+<nav aria-label="Jump to a topic"><a href="#edit">Editing</a><a href="#motion">Motion</a><a href="#audio">Audio</a><a href="#stage">3D stickman</a><a href="#mode-b">Mode B</a><a href="#mode-c">Blender</a><a href="#gameplay">Gameplay</a><a href="#credits">Credits</a></nav>
+<div class="tools" hidden><label class="find"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="Search for crop, lip sync, music…" aria-label="Search editing options"></label>
+<button id="expand">Expand all</button><button id="clear">Reset</button></div>
+<p id="count" role="status"></p>
+<details id="edit" class="topic" open>
+<summary><span class="number">01</span><span>Cut, frame and layer a video<small>Project controls</small></span></summary>
+<div class="body"><dl>
+<dt>Timeline</dt><dd>Split, trim, reorder and join source ranges. Adjust pacing, move the start point in a source, insert B-roll, or stack video, images, captions and audio. Use a smaller layer for picture-in-picture.</dd>
+<dt>Framing</dt><dd>Position and resize by percentage, preserve proportions, fit the whole picture or fill the frame. Crop any edge independently.</dd>
+<dt>Canvas</dt><dd>Choose 16:9 landscape (1920 × 1080), 9:16 vertical (1080 × 1920) or 1:1 square (1080 × 1080). Custom compositions can specify dimensions and frame rate.</dd>
+<dt>Spoken edits</dt><dd>Use verified word timings to shorten dead air and identify false starts, mistakes, repeated takes and retakes. Preserve meaningful pauses. Supply a transcript or local timing data for this workflow.</dd>
+<dt>Reference and pacing</dt><dd>Study a supplied reference in sections up to 60 seconds. Choose the start, optional BPM, hook, order, must-show moments, transition intensity and ending.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>At 00:04, put the second clip in the upper right for two seconds. Crop 8% from its left edge and keep the main audio.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="motion" class="topic">
+<summary><span class="number">02</span><span>Keyframes and animation<small>Project controls + custom motion</small></span></summary>
+<div class="body"><dl>
+<dt>Seven presets</dt><dd>Push in, pull out, pan left, pan right, rise, fade and pop.</dd>
+<dt>Keyframes</dt><dd>Set horizontal and vertical position, scale, rotation and opacity at specific times within a shot or layer. Choose linear, smooth, ease in or ease out for each move.</dd>
+<dt>Custom GSAP motion</dt><dd>Build bounce, elastic movement, overshoot, squash and stretch, staggered entrances, camera moves, depth and parallax, paths and object transformations. Some paths require local plugins.</dd>
+<dt>Advanced effects</dt><dd>Animate masks, particles, kinetic type, SVG and Canvas illustrations. Use measured beats or local audio data to drive movement and captions.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Push in to 110% over two seconds, ease out, then return to the original framing.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="effects" class="topic">
+<summary><span class="number">03</span><span>Transitions and color<small>Project controls + custom effects</small></span></summary>
+<div class="body"><dl>
+<dt>Color</dt><dd>Choose clean (original), warm, cool or monochrome. Set a dip to black at the edges of a shot, up to half its length. Custom styles can use CSS or shaders.</dd>
+<dt>Scene changes</dt><dd>Ask for a crossfade, fade to black, push slide, directional wipe, scale transition or color dip. Cinematic options include a focus pull, blur crossfade, zoom through, whip pan, overexposure and gravity drop.</dd>
+<dt>Timing recipes</dt><dd>Instant 0.15 s · Snappy 0.2 s · Smooth 0.4 s · Dramatic 0.5 s · Gentle 0.6 s · Luxe 0.7 s.</dd>
+<dt>Custom shaders</dt><dd>Examples include gravitational lens, domain warp, swirl vortex, cross-warp morph and thermal distortion. Check the effect on the target device. These require scene work.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Use a gentle blur crossfade into the memory scene. Leave the rest of the cuts alone.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="text" class="topic">
+<summary><span class="number">04</span><span>Text, subtitles and branding<small>Project controls + custom typography</small></span></summary>
+<div class="body"><dl>
+<dt>Styles</dt><dd>Start with Clean, Bold, Cinema or Mono. Choose a local font, size, text color, background and placement. Fine-tune weight, line spacing, outlines, shadows, safe margins, borders and corner radius in the design.</dd>
+<dt>Captions</dt><dd>Enter timed text or import UTF-8 SRT or WebVTT cues. Set the caption width, height and center. Check wording, language and sync. Word-by-word animation needs word timings.</dd>
+<dt>Titles and identity</dt><dd>Use a logo image, social handle, watermark, animated title, lower third, opening card or ending card. Keep logos and subtitles clear of faces and gameplay.</dd>
+<dt>Word highlighting</dt><dd>Choose a base color and highlight the current word in a contrasting color. This effect requires word timings.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Move my subtitles above the gameplay controls. Keep the logo in the upper right and leave the timing alone.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="audio" class="topic">
+<summary><span class="number">05</span><span>Sound design and the five-channel mixer<small>Project controls</small></span></summary>
+<div class="body"><dl>
+<dt>Source</dt><dd>Keep, lower or mute the original sound. Set different gains for individual shots.</dd>
+<dt>Voice</dt><dd>Place dialogue and narration at specific times. Align cues and scene changes with the speaking performance.</dd>
+<dt>Music</dt><dd>Set a music bed, start time, source offset and level. Use the beat to guide visual timing.</dd>
+<dt>SFX</dt><dd>Time clicks, chimes, swishes, ambience and Foley to the action. Custom scenes can include stereo panning and synthesized cues.</dd>
+<dt>B-roll</dt><dd>Added video is silent by default. Add its audio separately when you want to hear it.</dd>
+<dt>Levels</dt><dd>Each channel and each clip has a gain from 0 to 1. A 50% clip on a 30% channel plays at 15%. Check peaks, gaps, sync and the actual mix by ear.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Keep the voice at full level, set the music to 15% and place a soft click on the cut.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="graphics" class="topic">
+<summary><span class="number">06</span><span>Motion graphics library<small>Reusable starting points</small></span></summary>
+<div class="body"><dl>
+<dt>406 card files</dt><dd>The separate supported engine includes 106 Vox Explainer and 300 Kallaway draft resources. These assets are not bundled with FreeEditor. Check the chosen card, fonts, assets and timing for each project.</dd>
+<dt>Uses</dt><dd>Create statistics, documentary graphics, infographics, comparisons, labels, callouts, animated diagrams, section introductions, lower thirds, educational explainers, transparent overlays and full-screen graphics.</dd>
+<dt>Design</dt><dd>Reuse the approved style or adapt the palette, assets, typography and slots to fit the subject.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Show the two figures side by side, highlight the difference and keep the speaker visible.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="stage" class="topic">
+<summary><span class="number">07</span><span>Pencil Park · 3D stickman<small>Fictional demo · Requires an editable Three.js scene</small></span></summary>
+<div class="body"><dl>
+<dt>Editable scenes</dt><dd>Use the scene source to adjust a character, prop or camera. The available movements depend on the rig. A finished video alone does not contain those controls.</dd>
+<dt>Facial acting</dt><dd>Direct blinks, eye direction, squints, wide eyes, eye sparkle, uneven brows, blush, sweat, smiles, smirks and reactions such as joy, surprise, embarrassment and concern.</dd>
+<dt>Dialogue</dt><dd>Align jaw opening, lip movement, rounded vowels and mouth width with each character’s recorded line.</dd>
+<dt>Body and props</dt><dd>Turn, nod and tilt the head. Lean, turn, lift, enter, exit and run. Adjust arms, elbows, palms, grips, knees, legs and feet. Coordinate multiple actors and their contact with objects.</dd>
+<dt>Camera</dt><dd>Plan wide, medium and close shots. Animate position, tracking, angle, roll, framing, focus distance, depth of field and background blur. Combine views or use split screen.</dd>
+<dt>Environment</dt><dd>Build homes, interiors, furniture, props and accessories with custom materials and procedural objects. Direct ambient and directional lighting, shadows, lit windows and timed light changes.</dd>
+<dt>Music and Foley</dt><dd>Time notes, jingles, chimes, strumming, taps, swishes, clicks and environmental sounds. Adjust stereo placement and align reactions to the voice track.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>In the Pencil Park example, have Dot spot a kite stuck in a tree. Pause for half a second, then lift one eyebrow. Keep the camera still.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="mode-b" class="topic">
+<summary><span class="number">08</span><span>Mode B · Layered stickman<small>Optional Code Engine</small></span></summary>
+<div class="body"><dl>
+<dt>Editable drawings</dt><dd>Work with character poses, separate props and image layers. List the layers of a shot, move one with its matching position keys, edit timing, or recover an earlier project file.</dd>
+<dt>Sound and layout</dt><dd>Attach narration, ambience or a premixed recording and caption text. Compose for landscape or portrait. Validate, inspect a still and review a linked sample before finishing.</dd>
+<dt>B1</dt><dd>Minimal hand-drawn is the included starter. Check the reference packs in your own installation.</dd>
+<dt>B2–B4</dt><dd>The bridge accepts colorful watercolor (B2), retro TV silhouettes (B3) and dark comic storytelling (B4). Some installations lack the complete reference packs. Supply the required artwork and references for those looks.</dd>
+<dt>Other profiles</dt><dd>The upstream style guide mentions B5 through B10. The current bridge accepts B1 through B4 only.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Show the layers in shot one. Move only the light bulb 40 units right and keep the presenter in place.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="mode-c" class="topic">
+<summary><span class="number">09</span><span>Mode C · Blender and characters<small>Optional Blender installation</small></span></summary>
+<div class="body"><dl>
+<dt>Character library</dt><dd>Start with a stickman, chicken or robot, or import a trusted, self-contained .blend model. Save your character with front and side reference views. Give variants separate names.</dd>
+<dt>Looks and motion</dt><dd>The chicken and robot come in mango, berry and mint. Keep the original motion, add a hop or add a turn. A parent motion moves the whole model. Articulated acting requires a suitable rig.</dd>
+<dt>Blender scene</dt><dd>Edit poses, keyframes, rigs, modeling, materials, lighting, props, environments and the camera in the scene file. The helper uses EEVEE at 24 fps, up to 720 frames (30 seconds) in landscape or portrait.</dd>
+<dt>Review and finishing</dt><dd>Check stills before requesting a moving preview. A half-size preview uses a draft attempt. After a complete review, a separately authorized full-size render makes a silent Studio source. Reapply the cut, titles and sound before final delivery.</dd>
+<dt>Installation check</dt><dd>Check your Blender installation by previewing a still. The Blender character library starts empty until you save or import a design.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>Check my saved characters first. Reuse the chosen model and show a still at the top of a jump before making any video.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="skills" class="topic">
+<summary><span class="number">10</span><span>Editing skills and project management<small>Chat and local tools</small></span></summary>
+<div class="body"><dl>
+<dt>Creative direction</dt><dd>Ask for storytelling, short-form editing, scripted pacing, cinematic intros, motion showreels, talking-head visuals, narration-led scene planning, gameplay explanations, reference analysis and targeted corrections.</dd>
+<dt>Media library</dt><dd>Search by filename, episode and media type. Locate voiceovers or a newer take from a previous project. Organize scripts, voiceovers, footage, characters, music, references and custom folders. Reuse approved assets.</dd>
+<dt>Import</dt><dd>Drop media into Studio’s Assets panel or use the inbox. Add a working copy, then choose its placement. Importing a file alone leaves the timeline unchanged.</dd>
+<dt>Review</dt><dd>Add a note at a timestamp or across a range, see affected shots and layers, and track open and resolved notes. Save checkpoints, resume or hand off a project, and preserve earlier generated compositions.</dd>
+<dt>Delivery</dt><dd>Preview in Studio. Check the actual project, assets, duration, forward and backward seeking, audio and output quality. Draft, standard and high quality are available. The workflow keeps one planned draft and requires explicit approval for final export.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>List the open notes from 00:04 to 00:06 and the layers they affect. Leave the edit unchanged.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<details id="gameplay" class="topic">
+<summary><span class="number">11</span><span>Button Bay · Gameplay editing<small>Fictional demo · Use your own footage</small></span></summary>
+<div class="body"><dl>
+<dt>Creative direction</dt><dd>Start with the finish of a boat race, then cut back to the turn that decided it. Add a short title to mark the replay.</dd>
+<dt>Gameplay</dt><dd>Keep the lap counter and timer in frame. Use a second layer for a close-up of the steering input, then return to the full race.</dd>
+<dt>Timing and style</dt><dd>Time the close-up to the turn. Lower the music under the commentary and bring it back as the boat crosses the line.</dd>
+</dl>
+<div class="example"><b>Try in chat</b><p>In the Button Bay example, replay the last turn once. Add a “Final lap” title and leave the timer visible.</p><button type="button">Copy prompt</button></div></div>
+</details>
+<footer id="credits">
+<h2>Guides and credits</h2>
+<p>Optional tools and assets depend on the installation. A hosted assistant may charge separately. The guide works offline. External links open only when you choose them.</p>
+<nav aria-label="Related guides"><a href="EDIT-OPTIONS.md">Plan examples</a><a href="MODE-B.md">Mode B</a><a href="MODE-C.md">Mode C</a><a href="CHARACTERS.md">Characters</a><a href="EXAMPLES.md">Practice examples</a></nav>
+<p>FreeEditor uses ZENARA Studio 24/7 as its local preview name. HyperFrames powers the underlying Studio and video engine.</p>
+<ul><li><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">HyperFrames</a> by HeyGen and contributors <span>· Studio preview and HTML video engine</span></li>
+<li><a href="https://github.com/nateherkai/herk-edit-kit/tree/10511e5af86fc47756ea89803b397422e2d89284" target="_blank" rel="noopener noreferrer">Herk Edit Kit</a> by Nate Herk and contributors <span>· Editing skills, style cards and reference analysis</span></li>
+<li><a href="https://github.com/doorlessai/stickman-video-director/tree/ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a" target="_blank" rel="noopener noreferrer">Stickman Video Director</a> by Doorless AI and contributors <span>· Optional Mode B engine</span></li>
+<li><a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener noreferrer">Three.js</a> by Three.js contributors <span>· Custom 3D web stages</span></li>
+<li><a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener noreferrer">GSAP</a> by GreenSock and contributors <span>· Timeline animation</span></li>
+<li><a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">FFmpeg</a> by FFmpeg contributors <span>· Local media processing</span></li>
+<li><a href="https://www.blender.org/" target="_blank" rel="noopener noreferrer">Blender</a> by Blender Foundation and contributors <span>· Editable 3D scenes</span></li></ul>
+<a href="THIRD-PARTY-NOTICES.md">Third-party notices</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a>
+</footer>
+</main>
+<script>
+const topics = [...document.querySelectorAll('details')];
+const search = document.querySelector('input');
+const expand = document.getElementById('expand');
+const count = document.getElementById('count');
+const tokenize=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
+const text = topics.map(t=>tokenize([...t.querySelectorAll('summary,small,dt,dd,p')].map(el=>el.textContent).join(' ')+(t.id==='stage'?' lip sync lipsync 3d stickman acting':'')));
+document.querySelector('.tools').hidden=false;
+function buttons(){
+  const shown=topics.filter(t=>!t.hidden);
+  expand.disabled=!shown.length;
+  expand.textContent=shown.length&&shown.every(t=>t.open)?'Collapse all':'Expand all';
+  count.textContent=shown.length?shown.length+' of '+topics.length+' topics':'No matching topics. Try “caption”, “voice” or “Blender”.';
+}
+function filter(){
+  const words=tokenize(search.value);
+  topics.forEach((t,i)=>{
+    t.hidden=!words.every(w=>text[i].some(term=>term.startsWith(w)));
+    t.open=words.length?!t.hidden:i===0;
+  });
+  buttons();
+}
+function jump(){
+  const target=document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  if(target.tagName==='DETAILS'){
+    search.value=''; filter();target.open=true;
+  }
+  target.scrollIntoView();
+}
+search.oninput=filter;
+document.getElementById('clear').onclick=()=>{search.value='';filter();search.focus()};
+expand.onclick=()=>{const state=expand.textContent==='Expand all';topics.forEach(t=>{if(!t.hidden)t.open=state});buttons()};
+for(const topic of topics) {
+  topic.ontoggle=buttons;
+  const btn=topic.querySelector('button');
+  btn.onclick=async()=>{
+    const p=topic.querySelector('.example p');
+    try { await navigator.clipboard.writeText(p.textContent);btn.textContent='Copied' }
+    catch { const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);btn.textContent='Text selected · Copy now' }
+    setTimeout(()=>btn.textContent='Copy prompt',2600);
+  };
+}
+window.addEventListener('hashchange',jump);
+document.querySelectorAll('nav a[href^="#"]').forEach(link=>link.onclick=()=>{if(location.hash===link.hash)jump()});
+buttons();jump();
+</script>
+</body>
+</html>

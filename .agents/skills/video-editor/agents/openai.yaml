@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeEditor24/7"
+  short_description: "Check Studio setup and guide a first edit in chat"
+  default_prompt: "Use $video-editor to show the First edit guide in chat, check my tools and guide me one step at a time."

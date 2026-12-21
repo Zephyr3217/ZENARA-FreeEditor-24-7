@@ -1,0 +1,293 @@
+<div id="freeeditor-information" lang="en" role="region" aria-label="FreeEditor 24/7 editing guide">
+<style>
+#freeeditor-information{
+  --base:#111415;--side:#171a1b;--hover:#222829;--edge:#303536;--ink:#f5f7f6;
+  --muted:#a9b4b5;--mint:#56e7c3;--cyan:#06E3FA;--green:#4FDB5E;
+  color-scheme:dark;container-type:inline-size;font:14px/1.48 'Segoe UI',system-ui,sans-serif;
+  border:1px solid var(--edge);border-radius:12px;background:var(--base);color:var(--ink);
+  overflow-wrap:anywhere;isolation:isolate
+}
+#freeeditor-information *{box-sizing:border-box}
+#freeeditor-information[hidden],#freeeditor-information [hidden]{display:none!important}
+#freeeditor-information ::selection{background:#204e47;color:var(--ink)}
+#freeeditor-information :is(h2,h3,p){margin:0;font:inherit;color:inherit}
+#freeeditor-information button{
+  display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;
+  font:inherit;line-height:1.3;color:inherit;border:0;background:none;
+  border-radius:5px;min-height:34px;padding:7px 9px;max-width:100%;
+  transition:background-color 150ms ease-out,color 150ms ease-out
+}
+#freeeditor-information button:hover{background:var(--hover);color:var(--ink)}
+#freeeditor-information button:active{background:#2c3636}
+#freeeditor-information button:focus-visible,#freeeditor-information select:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#freeeditor-information button:disabled{opacity:.7;cursor:wait}
+#freeeditor-information .zi-icon{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#freeeditor-information header{display:flex;gap:10px;align-items:center;padding:14px 18px;min-height:56px;border-bottom:1px solid var(--edge)}
+#freeeditor-information header b{font-size:16px;letter-spacing:-.025em;font-weight:650}
+#freeeditor-information header span{font-size:13px;line-height:1.2;border-left:1px solid #465051;padding-left:14px;margin-left:4px;color:var(--muted)}
+#freeeditor-information .zi-mark{width:26px;height:26px;flex:none}
+#freeeditor-information .zi-body{display:grid;grid-template-columns:176px minmax(0,1fr)}
+#freeeditor-information nav{padding:13px 9px;background:var(--side);border-right:1px solid var(--edge)}
+#freeeditor-information nav button{width:100%;font-size:13px;min-height:37px;color:#c8cfcf;gap:10px}
+#freeeditor-information nav button[aria-current]{color:var(--mint);background:#1a3732;font-weight:600}
+#freeeditor-information nav button[aria-current] .zi-icon{stroke-width:2}
+#freeeditor-information .zi-gap{height:1px;background:var(--edge);margin:10px 8px}
+#freeeditor-information .zi-picker{display:none}
+#freeeditor-information article{padding:20px 23px 19px;min-width:0}
+#freeeditor-information h2{font-size:21px;font-weight:630;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+#freeeditor-information .zi-kind{color:var(--muted);font-size:12px;margin:4px 0 13px}
+#freeeditor-information .zi-item{border-top:1px solid var(--edge)}
+#freeeditor-information h3 button{width:100%;font-weight:560;justify-content:space-between;min-height:36px;padding:7px 4px 7px 0}
+#freeeditor-information h3 button:hover{background:none;color:var(--mint)}
+#freeeditor-information h3 button[aria-expanded=true]{color:var(--mint)}
+#freeeditor-information h3 .zi-icon{width:16px;height:16px;color:var(--muted)}
+#freeeditor-information [aria-expanded=true] .zi-icon{transform:rotate(180deg);color:inherit}
+#freeeditor-information .zi-description{font-size:14px;line-height:1.5;color:#d0d7d7;max-width:67ch;text-wrap:pretty}
+#freeeditor-information .zi-ask{font-size:13px;color:var(--mint);margin:4px 0 9px -7px;gap:6px;min-height:30px;padding:5px 7px}
+#freeeditor-information .zi-ask:hover{color:#93ffdf;background:#18312c}
+#freeeditor-information .zi-sample{border-top:1px solid var(--edge);padding:14px 0 0}
+#freeeditor-information .zi-sample-head{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13px}
+#freeeditor-information .zi-sample-head b{font-weight:600}
+#freeeditor-information .zi-copy{margin-right:-6px;gap:6px;color:var(--muted);padding:6px}
+#freeeditor-information .zi-sample p{color:#d0d7d7;text-wrap:pretty;max-width:64ch;user-select:text}
+#freeeditor-information [role=status]{color:var(--mint);font-size:13px;padding-block-start:6px}
+#freeeditor-information footer{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--edge);color:var(--muted);font-size:12px}
+#freeeditor-information footer strong{color:var(--ink);font-weight:550}
+#freeeditor-information footer details{margin-left:auto;max-width:100%}
+#freeeditor-information summary{padding-block:5px;list-style-position:inside}
+#freeeditor-information summary:hover{color:var(--ink)}
+#freeeditor-information details[open]{flex-basis:100%}
+#freeeditor-information footer p{padding:1px 0 7px;line-height:1.7}
+#freeeditor-information .zi-timeline{margin:3px 0 10px;display:grid;grid-template-columns:45px minmax(0,1fr);gap:3px 7px;align-items:center;color:var(--muted);font-size:11px}
+#freeeditor-information .zi-scale{grid-column:2;display:flex;justify-content:space-between;font:11px/1.5 Consolas,monospace}
+#freeeditor-information .zi-scale strong{color:var(--ink);font-weight:600}
+#freeeditor-information .zi-track{height:13px;border-radius:3px;background:#24292a;position:relative}
+#freeeditor-information .zi-track i{display:block;height:100%;width:25%;margin-left:50%;border-radius:2px;background:#55db89}
+#freeeditor-information .zi-main{background:#208392}
+#freeeditor-information .zi-main:before{content:'';position:absolute;inset:0 3px;background:linear-gradient(90deg,#34d6e4 2px,transparent 2px,transparent calc(100% - 2px),#34d6e4 0)}
+#freeeditor-information .zi-sound{background:#183d3e;height:16px}
+#freeeditor-information .zi-sound svg{width:100%;height:100%;display:block;fill:#43d8bc}
+#freeeditor-information .zi-sound:after{content:'';position:absolute;bottom:-1px;left:50%;width:9px;height:57px;transform:translateX(-50%);background:var(--ink);clip-path:polygon(0 0,100% 0,100% 6%,56% 14%,56% 100%,44% 100%,44% 14%,0 6%)}
+#freeeditor-information .zi-acting{display:flex;gap:8px;align-items:center;justify-content:space-evenly;margin:6px 0 11px;color:var(--muted);font-size:12px}
+#freeeditor-information .zi-acting span{display:grid;justify-items:center;gap:3px}
+#freeeditor-information .zi-acting svg:not(.zi-icon){width:46px;height:46px;stroke:var(--ink);fill:none;stroke-linecap:round;stroke-width:1.8}
+#freeeditor-information .zi-acting .zi-icon{color:var(--mint)}
+@container (max-width:550px){
+  #freeeditor-information .zi-body{display:block}
+  #freeeditor-information nav,#freeeditor-information header span{display:none}
+  #freeeditor-information header{padding:12px 14px}
+  #freeeditor-information .zi-picker{display:block;padding:12px 14px;background:var(--side);border-bottom:1px solid var(--edge)}
+  #freeeditor-information select{display:block;width:100%;background:var(--hover);color:var(--ink);font:inherit;font-size:16px;border:1px solid #566162;border-radius:6px;padding:8px 10px;min-height:42px}
+  #freeeditor-information article{padding:17px 15px}
+  #freeeditor-information h2{font-size:19px}
+  #freeeditor-information footer{padding:10px 14px;gap:4px 12px}
+}
+@media(pointer:coarse){
+  #freeeditor-information :is(nav,h3,footer,article) button,#freeeditor-information summary{min-height:44px}
+  #freeeditor-information summary{padding:13px 0}
+}
+@media(prefers-reduced-motion:reduce){#freeeditor-information button{transition:none}}
+</style>
+<header>
+  <svg class="zi-mark" viewBox="0 0 32 32" aria-hidden="true">
+    <defs><linearGradient id="zi-gradient" x1="54%" y1="0%" x2="46%" y2="100%"><stop stop-color="#06E3FA"/><stop offset="1" stop-color="#4FDB5E"/></linearGradient></defs>
+    <rect width="32" height="32" rx="8" fill="url(#zi-gradient)"/>
+    <path fill="#0d1110" d="M7 7h19v3L14 21h11v4H6v-3l12-11H7zm0 6 4 2-4 2z"/>
+  </svg>
+  <b>ZENARA Studio 24/7</b><span>Editing guide</span>
+</header>
+<div class="zi-body">
+  <nav aria-label="Editing topics"></nav>
+  <div class="zi-picker"><select aria-label="Editing topic"></select></div>
+  <article>
+    <div aria-live="polite"><h2></h2><div class="zi-kind"></div></div>
+    <div class="zi-features"></div>
+    <section class="zi-sample" aria-label="Example request">
+      <div class="zi-sample-head"><b>Try in chat</b><button class="zi-copy cursor-interaction" type="button" aria-label="Copy example">Copy</button></div>
+      <div class="zi-timeline" role="img" aria-label="The overlay runs from four to six seconds. Main video and audio continue for eight seconds.">
+        <div class="zi-scale"><span>0s</span><span>2s</span><strong>4s</strong><span>6s</span><span>8s</span></div>
+        <span>Overlay</span><div class="zi-track"><i></i></div>
+        <span>Video</span><div class="zi-track zi-main"></div>
+        <span>Audio</span><div class="zi-track zi-sound"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 300 16"></svg></div>
+      </div>
+      <div class="zi-acting" role="img" aria-label="Dot spots a kite in a tree, pauses and raises one eyebrow." hidden>
+        <span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 16h7m7 0h7M21 33q4 1 8 0"/><path stroke-width="4" d="M20 22v3m14-3v3"/></svg>Glance</span>
+        <svg class="zi-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        <span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 16h7m7 0h7M21 33h8"/><path stroke-width="4" d="M20 22v3m14-3v3"/></svg>Pause</span>
+        <svg class="zi-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        <span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M13 17l8 1m0 15q6 1 9-2"/><path stroke="var(--mint)" stroke-width="2.5" d="M27 14q4-5 9-2"/><path stroke-width="4" d="M20 23v2m14-4v4"/></svg>Brow up</span>
+      </div>
+      <p></p>
+      <div class="zi-feedback" role="status" hidden></div>
+    </section>
+  </article>
+</div>
+<footer>
+  <button class="zi-back cursor-interaction" type="button" hidden>Back to setup</button>
+  <span>Powered by <strong>HyperFrames</strong> · HeyGen and contributors</span>
+  <details><summary class="cursor-interaction">Credits</summary>
+    <p>Herk Edit Kit by Nate Herk and contributors<br>Stickman Video Director by Doorless AI and contributors<br>Three.js by mrdoob and contributors<br>GSAP by GreenSock and contributors<br>Blender Foundation and the FFmpeg project</p>
+  </details>
+</footer>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('freeeditor-information');
+  const find=selector=>root.querySelector(selector);
+  const topics=/* information */ [];
+  const select=find('select'),row=find('.zi-features'),nav=find('nav');
+  const copy=find('.zi-copy'),back=find('.zi-back'),feedback=find('.zi-feedback');
+  const setup=document.getElementById('freeeditor-first-edit');
+  const labels={
+    edit:['Cuts & layers','M3 5h11v5H3zM10 14h11v5H10zM7 2v20'],
+    motion:['Motion','m12 3 9 9-9 9-9-9zM12 9v6m-3-3h6'],
+    effects:['Transitions','M3 5h18v14H3zM8 19l8-14M3 12h5m8 0h5'],
+    text:['Text & captions','M4 8V5h16v3m-8-3v14m-4 0h8'],
+    audio:['Audio','M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4'],
+    graphics:['Graphics','M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM17.5 3a3.5 3.5 0 1 0 .1 0z'],
+    stage:['3D stickman','M12 2a2.5 2.5 0 1 0 .1 0zM5 8l7 3 7-3m-7 3v4m-5 7 5-7 5 7'],
+    'mode-b':['Layered 2D','m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'],
+    'mode-c':['Blender 3D','m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10'],
+    skills:['Projects & tools','M2 6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 11h20'],
+    gameplay:['Gameplay','M7 6h10q3 0 4 5l1 6q0 4-3 2l-4-3H9l-4 3q-3 2-3-2l1-6q1-5 4-5zM6 11h4m-2-2v4m7-1h.4M18 10h.4']
+  };
+  function icon(d){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('class','zi-icon');svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',d);svg.append(path);
+    return svg;
+  }
+  function action(label,css,path){
+    const b=document.createElement('button');
+    b.type='button';b.className='cursor-interaction '+css;b.append(label,icon(path));
+    return b;
+  }
+  const spectrum=find('.zi-sound svg');
+  const bars=[2,4,3,7,4,8,5,3,2,1,3,5,3,6,4,3,2,1,3,4,6,5,7,3,4,2,1,1,2,4,3,6,4];
+  for(let i=0;i<150;i++){
+    const bar=document.createElementNS(spectrum.namespaceURI,'rect');
+    const height=bars[i%bars.length]*(.73+.24*Math.sin(i*.25));
+    bar.setAttribute('x',i*2);bar.setAttribute('y',8-height);
+    bar.setAttribute('width','1.3');bar.setAttribute('height',height*2);
+    spectrum.append(bar);
+  }
+  copy.prepend(icon('M9 9h11v12H9zM5 15H3V3h11v2'));
+  back.prepend(icon('M20 12H4m6-6-6 6 6 6'));
+  let selected,feature;
+  const buttons=topics.map(t=>{
+    const [label,path]=labels[t.id]||[t.title,'M3 3h18v18H3z'];
+    select.add(new Option(label,t.id));
+    if(t.id==='stage'||t.id==='skills'){
+      const gap=document.createElement('div');gap.className='zi-gap';nav.append(gap);
+    }
+    const button=action('','',path);
+    button.append(label);
+    button.onclick=()=>display(t,0,true);
+    nav.append(button);
+    return button;
+  });
+  function message(status,text){
+    status.hidden=!text;status.textContent=text;
+  }
+  function remember(){
+    if(!window.openai?.setWidgetState)return;
+    window.openai.setWidgetState({
+      modelContent:{topic:selected.title,feature:selected.items[feature]?.[0]??null},
+      privateContent:{key:'freeeditor-options-v1',id:selected.id,feature,setupStep:setup?.dataset.step}
+    }).catch(()=>{});
+  }
+  function choose(index,save){
+    feature=index;
+    [...row.children].forEach((section,i)=>{
+      section.querySelector('h3 button').setAttribute('aria-expanded',String(i===index));
+      section.lastElementChild.hidden=i!==index;
+    });
+    message(feedback,'');
+    if(save)remember();
+  }
+  function display(topic,index=0,save=false){
+    if(selected===topic){
+      if(feature!==index)choose(index,save);
+      return;
+    }
+    selected=topic;
+    select.value=topic.id;
+    buttons.forEach((b,i)=>{
+      if(topics[i]===topic)b.setAttribute('aria-current','true');
+      else b.removeAttribute('aria-current');
+    });
+    find('h2').textContent=topic.title;
+    find('.zi-kind').textContent=topic.kind;
+    find('.zi-sample p').textContent=topic.example;
+    find('.zi-timeline').hidden=topic.id!=='edit';
+    find('.zi-acting').hidden=topic.id!=='stage';
+    row.replaceChildren();
+    topic.items.forEach(([label,body],i)=>{
+      const item=document.createElement('div'),heading=document.createElement('h3');
+      const panel=document.createElement('div'),desc=document.createElement('p');
+      const ask=action('Explain in chat','zi-ask','M5 19 19 5M6 5h13v13');
+      const note=document.createElement('div');
+      note.setAttribute('role','status');note.hidden=true;
+      panel.id='zi-panel-'+topic.id+'-'+i;
+      desc.className='zi-description';desc.textContent=body;
+      const button=action(label,'','m6 9 6 6 6-6');
+      button.setAttribute('aria-controls',panel.id);
+      button.onclick=()=>choose(i===feature?-1:i,true);
+      ask.setAttribute('aria-label','Explain '+label+' in chat');
+      ask.onclick=async()=>{
+        const prompt='Explain how to use '+label+' in FreeEditor for '+topic.title+'. Give a short example. Do not edit, install, submit or render anything.';
+        if(!window.openai?.sendFollowUpMessage){message(note,prompt);return}
+        ask.disabled=true;
+        try{await window.openai.sendFollowUpMessage({prompt,title:'Explain '+label})}
+        catch{message(note,prompt)}
+        finally{ask.disabled=false}
+      };
+      item.className='zi-item';
+      heading.append(button);panel.append(desc,ask,note);
+      item.append(heading,panel);row.append(item);
+    });
+    choose(index,save);
+  }
+  select.onchange=()=>display(topics[select.selectedIndex],0,true);
+  copy.onclick=async()=>{
+    const p=find('.zi-sample p');
+    const source=selected;
+    try{await navigator.clipboard.writeText(p.textContent);if(source===selected)message(feedback,'Example copied.')}
+    catch{
+      if(source!==selected)return;
+      const r=document.createRange(),s=window.getSelection();
+      r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);
+      message(feedback,'Example selected. Use Copy to keep it.');
+    }
+  };
+  function openGuide(save){
+    root.hidden=false;
+    if(setup)setup.hidden=true;
+    if(save){(select.offsetWidth?select:find('[aria-current]')).focus();remember()}
+  }
+  if(setup){
+    root.hidden=true;
+    back.hidden=false;
+    setup.addEventListener('freeeditor:options',()=>openGuide(true));
+    back.onclick=()=>{root.hidden=true;setup.hidden=false;setup.dispatchEvent(new Event('freeeditor:resume'))};
+  }else back.remove();
+  function restore(state){
+    const p=state?.privateContent;
+    if(p?.key!=='freeeditor-options-v1'){
+      if(setup){root.hidden=true;setup.hidden=false}
+      display(topics[0]);return;
+    }
+    const topic=topics.find(t=>t.id===p.id)||topics[0];
+    const index=Number.isInteger(p.feature)&&(p.feature===-1||topic.items[p.feature])?p.feature:0;
+    display(topic,index);
+    openGuide(false);
+  }
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{
+    const globals=event.detail?.globals;
+    if(globals&&'widgetState' in globals)restore(globals.widgetState);
+  });
+})();
+</script>

@@ -1,0 +1,19 @@
+{
+  "name": "zenara-freeeditor-24-7",
+  "displayName": "ZENARA FreeEditor 24/7",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node editor.mjs setup",
+    "setup": "node editor.mjs setup",
+    "guide": "node editor.mjs guide",
+    "doctor": "node editor.mjs doctor",
+    "check": "node editor.mjs setup --check",
+    "verify": "node integrity.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

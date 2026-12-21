@@ -1,0 +1,16 @@
+{
+  "version": "1.2.0",
+  "pins": {
+    "bridge.py": "fc621525df1ba17308eb6e703b406dbd7093ba9abad662f994cee5d36c1ca661",
+    "contracts.py": "62dfe3c64abf8fb9dc39ba02a9854e4e4c421f5868a141c6a2cef95ed48c1673",
+    "models.json": "75c1bd7ca8ad5748d58880b08a8c7e15e7922f5b74a5be67bc36d529e028c0b7",
+    "orchestra.py": "4c5ba5f55029204cb0fcada09ff00e65752e93fb62149ba900946a14950142a5",
+    "policy.json": "dcd04b7792e64efadd87f052f072125b289069365a0afd29ff017d9b08540222",
+    "production-profiles.json": "3595a037e290b21115ae40cc7c8b3ca4ca97e09856e4d161654af33f6611fc50",
+    "profiles.json": "db5cbd03e1971f9319c7a0cd5f110b24c5acc97ab1141f33709b8f4b781f7bb7",
+    "resources.py": "2c4040439fe6cce549ddf6d13ef4393aa213347261e743a5bf8fd2490576d73e",
+    "routing.py": "c144d60c32db9f38b564e62c5101fd987b1dd9fdd5f91581daa2007e6c979a48",
+    "workflow.py": "450301f5d7040c119c88fffc97c8302f3716d3648b582c52263d1dc88ac48e8f",
+    "workforce.py": "3ef51fb6fc86d8eaacfe52d16ed56a7dcc8b792779c26edbf913e2d4b6f46883"
+  }
+}

@@ -1,0 +1,216 @@
+<div id="freeeditor-first-edit" lang="en">
+<style>
+#freeeditor-first-edit{--bg:#101017;--surface:#1c1c29;--edge:#353445;--ink:#f8f7ff;--sub:#c6c4db;--violet:#b9a1ff;--mint:#83ded0;--amber:#ffc88b;color-scheme:dark;background:var(--bg);color:var(--ink);border-radius:18px;overflow:hidden;container-type:inline-size;font:14px/1.45 system-ui,sans-serif}
+#freeeditor-first-edit *{box-sizing:border-box}
+#freeeditor-first-edit[hidden],#freeeditor-first-edit [hidden]{display:none!important}
+#freeeditor-first-edit .fe-information{margin-inline-start:auto}
+#freeeditor-first-edit :is(h2,h3,p){margin:0;color:inherit}
+#freeeditor-first-edit header{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--edge);font-weight:700;font-size:16px}
+#freeeditor-first-edit header small{font-weight:400;color:var(--sub);font-size:12px}
+#freeeditor-first-edit .fe-body{display:grid;grid-template-columns:190px minmax(0,1fr)}
+#freeeditor-first-edit aside{padding:19px 12px;border-right:1px solid var(--edge)}
+#freeeditor-first-edit .fe-count{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 5px;font-size:13px;font-weight:650}
+#freeeditor-first-edit .fe-count span{font:12px ui-monospace,monospace;color:var(--violet)}
+#freeeditor-first-edit progress{display:block;width:100%;height:5px;accent-color:var(--violet);margin:12px 0 16px}
+#freeeditor-first-edit progress::-webkit-progress-bar{background:var(--edge)}
+#freeeditor-first-edit progress::-webkit-progress-value{background:var(--violet)}
+#freeeditor-first-edit button{font:inherit;line-height:1.32;border:1px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+#freeeditor-first-edit button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#freeeditor-first-edit button:hover{border-color:var(--violet)}
+#freeeditor-first-edit nav{display:grid;gap:4px}
+#freeeditor-first-edit nav button{display:flex;gap:9px;align-items:center;padding:8px 5px;font-size:13px;background:transparent;text-align:left;border-color:transparent;color:var(--sub)}
+#freeeditor-first-edit nav b{border-radius:50%;background:var(--surface);width:24px;line-height:24px;text-align:center;flex:none}
+#freeeditor-first-edit nav button[aria-current]{background:#2d2642;color:var(--ink);font-weight:600}
+#freeeditor-first-edit nav button[aria-current] b,#freeeditor-first-edit .fe-go{background:var(--violet);color:#1c1431;border-color:var(--violet);font-weight:650}
+#freeeditor-first-edit main{min-width:0;padding:18px 20px 16px}
+#freeeditor-first-edit .fe-art{border-radius:11px;overflow:hidden;margin-bottom:15px}
+#freeeditor-first-edit .fe-art svg{width:100%;height:auto;display:block}
+#freeeditor-first-edit .fe-stripe{height:6px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;margin-top:3px}
+#freeeditor-first-edit .fe-stripe i{background:var(--violet)}
+#freeeditor-first-edit .fe-stripe i:nth-child(2){background:var(--mint)}
+#freeeditor-first-edit .fe-stripe i:last-child{background:var(--amber)}
+#freeeditor-first-edit .fe-eyebrow{color:var(--violet);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+#freeeditor-first-edit h2{font-weight:680;font-size:24px;letter-spacing:-.65px;line-height:1.25;margin:4px 0 9px}
+#freeeditor-first-edit .fe-status{font-size:13px;color:var(--mint);margin:0 0 10px}
+#freeeditor-first-edit .fe-status[data-fix]{color:var(--amber)}
+#freeeditor-first-edit .fe-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:0;margin:12px 0;list-style:none}
+#freeeditor-first-edit .fe-checks li{padding:7px 0;display:flex;justify-content:space-between;gap:6px;font-size:12px;align-items:center;border-bottom:1px solid var(--edge)}
+#freeeditor-first-edit .fe-checks strong{font-weight:600;color:var(--sub)}
+#freeeditor-first-edit .fe-checks [data-state=ready]{color:var(--mint)}
+#freeeditor-first-edit .fe-checks [data-state=fix]{color:var(--amber)}
+#freeeditor-first-edit .fe-question{line-height:1.55}
+#freeeditor-first-edit .fe-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+#freeeditor-first-edit .fe-options button{font-size:13px}
+#freeeditor-first-edit .fe-foot{border-top:1px solid var(--edge);margin-top:16px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:7px}
+#freeeditor-first-edit .fe-foot button{font-size:12px;color:var(--sub);background:transparent;padding:8px}
+#freeeditor-first-edit .fe-hint{margin-top:11px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+@container(max-width:630px){
+ #freeeditor-first-edit .fe-body{display:block}
+ #freeeditor-first-edit aside{padding:12px 14px 0;border:none}
+ #freeeditor-first-edit nav{grid-template-columns:repeat(6,1fr)}
+ #freeeditor-first-edit nav button{justify-content:center;padding:5px}
+ #freeeditor-first-edit nav span{display:none}
+ #freeeditor-first-edit main{padding:14px}
+ #freeeditor-first-edit progress{margin:8px 0}
+}
+@container(max-width:420px){
+ #freeeditor-first-edit .fe-checks{grid-template-columns:1fr;gap:0}
+ #freeeditor-first-edit header small{display:none}
+}
+@media(pointer:coarse){#freeeditor-first-edit button{min-height:44px}}
+</style>
+<header>
+ <svg width="30" height="30" viewBox="0 0 38 38" aria-hidden="true"><path fill="#b49aff" d="M2 4H36L27 13H2ZM36 25H12L2 34H36Z"/><path fill="#e5dbff" d="M2 30 26 8h6L8 30Z"/></svg>
+ FreeEditor24/7 <small>ZENARA Studio</small>
+ <button type="button" class="fe-information">Options</button>
+</header>
+<div class="fe-body">
+ <aside>
+  <div class="fe-count">First edit guide <span></span></div>
+  <progress max="6" value="1" aria-label="Current guide step"></progress>
+  <nav aria-label="First edit guide"></nav>
+ </aside>
+ <main>
+  <div class="fe-art" aria-hidden="true"><!-- panorama --><div class="fe-stripe"><i></i><i></i><i></i></div></div>
+  <div aria-live="polite">
+   <div class="fe-eyebrow"></div><h2>Your first edit</h2>
+   <p class="fe-status"></p>
+   <ul class="fe-checks"></ul>
+   <p class="fe-question">Ask your assistant to check the tools in this FreeEditor folder.</p>
+  </div>
+  <div class="fe-options"></div>
+  <p class="fe-hint" role="status"></p>
+  <div class="fe-foot"><button type="button">← Back</button><button type="button">Next →</button></div>
+ </main>
+</div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('freeeditor-first-edit');
+ const el=s=>root.querySelector(s);
+ const data=/* readiness */ null;
+ const labels=['Start here','Get the tools','Set up Studio','Create an edit','Preview & revise','Export & return'];
+ const setup=data?.setup;
+ const ready=setup?.ready===true;
+ const target=data?.guideStep || 1;
+ const stateKey=[target,data?.stage,setup?.first,...(setup?.checks||[]).map(c=>c.status)].join('-');
+ const nav=el('nav'),options=el('.fe-options'),hint=el('.fe-hint');
+ const [back,forward]=root.querySelectorAll('.fe-foot button');
+ const help=['Check again','Check FreeEditor tools again, show the updated First edit guide in chat and help with only the next step. Do not install or change anything.'];
+ const choices=[
+  ['A video clip','I have a video clip. Guide me through my first FreeEditor edit, one step at a time.'],
+  ['A voice recording','I have a voice recording. Help me plan the visuals one step at a time in FreeEditor.'],
+  ['A layered stickman','Guide me through a Mode B stickman animation in FreeEditor. Check the optional tools first.'],
+  ['Continue a project','Help me continue my existing FreeEditor project. Check where I left off before making changes.'],
+  ['I need an idea','I have no footage or idea yet. Help me choose something simple to make in FreeEditor.'],
+  ['A 3D cartoon','Guide me through Mode C with Scout the stickman and Pip the chicken. Check Blender first. Do not install anything.'],
+  ['Team handoffs','Guide me through Orchestra team handoffs. Check my tools and current project first. Keep external workers off.'],
+  ['My 3D character','Guide me through the 3D character library. Check for saved designs first. Do not create anything yet.'],
+  ['Editing options','Show my editing options']
+ ];
+ let current=target;
+ const showOptions=()=>root.dispatchEvent(new Event('freeeditor:options'));
+ el('.fe-information').onclick=showOptions;
+ root.addEventListener('freeeditor:resume',()=>{jump(current);el('.fe-information').focus()});
+ const supported=typeof window.openai?.sendFollowUpMessage==='function';
+ function note(){hint.textContent=supported?'Choose a reply to ask your assistant, or type in chat.':'Choose a reply, then paste it in chat.'}
+ function jump(n,remember=true){
+  if(!Number.isInteger(n)||n<1||n>6)return;
+  current=n;
+  root.dataset.step=String(n);
+  Array.from(nav.children).forEach((b,i)=>i+1===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  el('progress').value=n;
+  el('.fe-count span').textContent='0'+n+' / 06';
+  el('.fe-eyebrow').textContent='Step '+n+' · '+labels[n-1];
+  el('.fe-art').hidden=n!==1 && n!==4;
+  const status=el('.fe-status');
+  const needs=setup?.checks.filter(c=>c.status==='fix').map(c=>c.name) || [];
+  status.toggleAttribute('data-fix',!ready);
+  status.textContent=!setup?'Tools unchecked':ready?'✓ Studio ready · Tools and media folder checked':setup.first==='settings'?'Saved settings need attention':needs.length?'Needs attention · '+needs.join(', '):'Tools ready · Choose a media folder';
+  const list=el('.fe-checks');
+  list.hidden=n!==2 && n!==3 && n!==target;
+  list.replaceChildren();
+  for(const c of setup?.checks||[]){
+   const row=document.createElement('li'),tag=document.createElement('strong');
+   tag.dataset.state=c.status;
+   tag.textContent=({ready:'✓ Ready',fix:'Check',choose:'Choose',optional:'Optional'})[c.status];
+   row.append(c.name,tag);list.append(row);
+  }
+  const fix=['Help with this step','Help me with the next missing FreeEditor requirement in chat. Check for an existing installation first. Ask before downloading, installing or saving anything.'];
+  const again=['Check my tools',help[1]];
+  const studio=['Choose a folder','Help me choose a dedicated local FreeEditor media folder. Explain what will be saved and wait for my confirmation.'];
+  const review=['Review my draft','Guide me through checking my existing FreeEditor draft. Ask which project if needed. No export.'];
+  const resume=['Continue here','Help me continue the selected FreeEditor project from its current state. Ask only for the next decision.'];
+  const later=['Explain export','Explain how to review the final cut and export it in FreeEditor. Do not render anything.'];
+  let [title,question,answers]=[
+   ['Your first edit','We’ll check your tools, set up a private workspace and make a draft you can change.',[again]],
+   ['Get the tools','Node.js runs the editor. Git and npm prepare its engine. FFmpeg and FFprobe handle media. Chrome Headless Shell checks previews.',[again]],
+   ['Set up Studio','Your inbox holds originals, projects holds editable copies and outbox holds exports. Keep your media folder outside the editor and cloud sync.',ready?[again]:[studio,help]],
+   ['Create an edit','What would you like to start with?',[choices[0],choices[1],choices[2],choices[5],choices[7],choices[3],choices[8],choices[4],choices[6]]],
+   ['Preview & revise','Watch the opening, jump to a cut and listen for gaps. What should change first?',[review]],
+   ['Export & return','Keep your editable project. A final MP4 needs your explicit request. Return later with your project name.',[later,choices[3]]]
+  ][n-1];
+  if(!ready && n>target){question='Finish the current setup step before continuing.';answers=[[labels[target-1],null]]}
+  if(data && n===target){
+   question=data.next;
+   if(!ready)answers=setup.first==='library'?[studio,help]:[fix,help];
+   else if(data.stage==='mode-b')answers=[choices[2],choices[1],choices[3],['A finished MP4',choices[0][1]]];
+   else if(data.stage==='mode-c')answers=[['Check Blender',choices[5][1]],choices[7],choices[3],['A finished MP4',choices[0][1]]];
+   else if(data.stage==='characters')answers=[
+    ['Reuse a character','Check my 3D character library and help me choose a saved design.'],
+    ['Describe a new one','Help me describe a new 3D character. Check for an existing match first.'],
+    ['I have a model','Help me save my own Blender model in the character library. Check my setup and ask for its filename.']
+   ];
+   else if(data.stage==='orchestra')answers=[['I have a project','Help me resume an existing Studio project with Orchestra. Ask for its name first. Keep workers off.'],['Start a new edit','Guide me through a first Studio edit, then show me how to save an Orchestra checkpoint. Keep workers off.']];
+   else if(data.stage==='orchestra-resume')answers=[['Check handoff','Resume the selected Orchestra project and summarize the next step. Read only. No worker calls.']];
+   else if(data.stage==='stage-source')answers=[['Continue my episode','Continue with this saved stage, cast and camera. Check the current scene first.'],choices[8]];
+   else if(data.stage==='select')answers=[choices[3]];
+   else if(data.stage!=='choose')answers=[resume];
+  }
+  el('h2').textContent=title;
+  el('.fe-question').textContent=question;
+  options.replaceChildren();note();
+  answers.forEach(([label,prompt],i)=>{
+   const b=document.createElement('button');
+   b.type='button';b.textContent=label;
+   if(!i)b.className='fe-go';
+   b.onclick=async()=>{
+    if(!prompt){jump(target);return}
+    if(prompt===choices[8][1]){showOptions();return}
+    if(!supported){hint.textContent='Send in chat — '+prompt;return}
+    b.disabled=true;
+    try{await window.openai.sendFollowUpMessage({prompt,title:label});}
+    catch{hint.textContent='Send in chat — '+prompt}
+    finally{b.disabled=false}
+   };
+   options.append(b);
+  });
+  back.hidden=n===1;
+  forward.textContent=n===6?'Back to start ↻':labels[n]+' →';
+  if(remember && window.openai?.setWidgetState)
+    window.openai.setWidgetState({modelContent:null,privateContent:{key:stateKey,step:n}}).catch(()=>{});
+ }
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button'),num=document.createElement('b'),text=document.createElement('span');
+  b.type='button';b.setAttribute('aria-label','Step '+(i+1)+', '+label);
+  num.textContent=i+1;text.textContent=label;b.append(num,text);
+  b.onclick=()=>jump(i+1);nav.append(b);
+ });
+ back.onclick=()=>jump(current-1);
+ forward.onclick=()=>jump(current%6+1);
+ function restore(s){
+  const p=s?.privateContent;
+  if(p?.key==='freeeditor-options-v1'){
+   const step=Number(p.setupStep);
+   jump(Number.isInteger(step)&&step>0&&step<=6?step:target,false);
+   return;
+  }
+  jump(p?.key===stateKey && Number.isInteger(p.step) && p.step>0 && p.step<=6?p.step:target,false);
+ }
+ restore(window.openai?.widgetState);
+ window.addEventListener('openai:set_globals',event=>{
+  const globals=event.detail?.globals;
+  if(globals && 'widgetState' in globals)restore(globals.widgetState);
+ });
+})();
+</script>
