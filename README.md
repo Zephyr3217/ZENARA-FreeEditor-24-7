@@ -6,15 +6,21 @@
 
 Free to use, including for monetized videos. Keep the editor files unchanged. Share the official link. Resale and modification of the ZENARA kit are prohibited. You can edit your own projects and videos freely.
 
-## Quick start in Codex
+## Quick start in Codex or Claude Code
 
 1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive.
-2. Open the extracted folder containing `editor.mjs` and `AGENTS.md` in Codex.
-3. Type **“Prepare set-up”** in chat. Follow the tool checks, review any downloads and choose a private media folder outside the editor.
+2. Create or open a local project in [Codex](https://chatgpt.com/download/), Claude Code or another assistant that can read files and run commands. When it asks for a folder path, select the extracted folder containing both `editor.mjs` and `AGENTS.md`. If you already created the project, open this folder as its workspace.
+3. Type **“Prepare set-up”** in chat. Review any downloads. At **Private media folder**, accept the suggested location or enter your own full path, such as `D:\VideoEdits` on Windows. Choose a separate local folder outside the editor and cloud sync. Confirm the paths before saving.
 4. When setup is ready, type **“Open INFORMATION”** to browse editing options.
 5. Put a clip you recorded into your media folder’s `inbox`. Ask for an edit, review it in the browser and request a final MP4 when you’re happy.
 
-Try the fictional [Pencil Park and Button Bay examples](EXAMPLES.md) or [see editing requests and plan examples](EDIT-OPTIONS.md). The editor is free. Your AI assistant may have separate usage fees.
+After you create a video project, find it under `projects/<project-name>` in your chosen media folder. Finished MP4s go in `outbox`. Try the fictional [Pencil Park and Button Bay examples](EXAMPLES.md) or [see editing requests and plan examples](EDIT-OPTIONS.md). The editor is free. Your AI assistant may have separate usage fees.
+
+### Add character voices
+
+We recommend the **official ElevenLabs plugin** for voiceovers. Say **“Help me set up ElevenLabs for character voices.”** Sign in through your browser and pick a voice per character. A connected assistant can read your approved script file and generate the lines directly, saving you the copy and paste. Selected text goes to ElevenLabs and may use credits.
+
+FreeEditor remembers the voice you approve for each character in your media folder until you change it. For a free local option, see [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx#setup). Follow the [voice setup guide](VOICES.md) for either option.
 
 If this helps you make videos, you can [support ZENARA with a PayPal donation](https://www.paypal.com/qrcodes/p2pqrc/ES49VZ5HJ9JLU). Donations are optional. All editing features in this edition work without a donation.
 

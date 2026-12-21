@@ -165,7 +165,7 @@ git --version</pre></li>
 <p class="lead">Link FreeEditor to your tools and choose a private home for your video files.</p>
 <ol class="steps">
 <li><h3>Start the local setup</h3><pre>node editor.mjs setup</pre><p>Press Enter to accept each suggested path or paste the full path to a trusted executable. For a missing tool, see step 2. The setup command never installs software.</p></li>
-<li><h3>Choose your media folder</h3><p>Use a dedicated location outside this repository and cloud sync. Check the paths and type <code>y</code> when asked to save. Studio writes <code>editor.local.json</code> locally. Keep it private.</p></li>
+<li><h3>Choose your media folder</h3><p>After opening the extracted folder as your assistant project, choose where to keep your videos. At <strong>Private media folder</strong>, press Enter to accept the suggestion or enter a full path such as <code>D:\VideoEdits</code>. Keep this folder outside the editor and cloud sync. Check the paths and type <code>y</code> when asked to save. Studio writes <code>editor.local.json</code> locally. Keep it private.</p></li>
 <li><h3>Look for “Setup ready”</h3><p>Keep the printed inbox location. <strong>inbox</strong> holds your originals, <strong>projects</strong> holds editable copies, and <strong>outbox</strong> receives MP4 exports. <strong>Characters</strong> stores reusable models and reference images. The <strong>sounds</strong> and <strong>profiles</strong> folders are optional storage for your materials.</p></li>
 </ol>
 <p class="note">If you see FIX, ask your assistant to help with that item and check again in chat. Existing settings are preserved. This offline page cannot inspect your computer.</p>
@@ -203,6 +203,7 @@ git --version</pre></li>
 <pre>node mode-c.mjs start hello --character blossom --motion hop</pre></div>
 <p>See <a href="CHARACTERS.md" target="_blank" rel="noopener">CHARACTERS.md</a> to bring a model, check its default picture and choose a different motion.</p>
 </details>
+<details id="voices"><summary>Optional voice setup</summary><p>Choose the ElevenLabs plugin for guided online speech or Kokoro ONNX for a free local voice. Ask “Help me set up character voices.” Pick a voice once per character. FreeEditor keeps your choice in this media folder until you ask to change it. <a href="VOICES.md">Read the steps</a></p></details>
 <details id="options"><summary>Editing options · motion, layers, audio and captions</summary>
 <p>In chat, say “Open INFORMATION” or choose Options from the setup guide. Try “At 00:02, ease into a close-up and lower the music under the voice.”</p>
 <pre>node editor.mjs options</pre><p><a href="INFORMATION.html">Browse all options and 3D workflows</a> or open the <a href="EDIT-OPTIONS.md" target="_blank" rel="noopener">options guide</a> for timed layers, clip effects and private review notes.</p></details>

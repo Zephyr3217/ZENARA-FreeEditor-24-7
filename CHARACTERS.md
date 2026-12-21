@@ -1,5 +1,7 @@
 # Your 3D character library
 
+For dialogue, [choose a voice for each character](VOICES.md). The saved choice stays separate from the Blender model.
+
 Make a character once and give it a different performance in each video. FreeEditor keeps the model, its default picture and a side view together in your private media folder. You can start without an external image.
 
 ## 1. Ask in chat

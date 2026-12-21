@@ -2,6 +2,10 @@
 
 [FFmpeg and FFprobe](https://ffmpeg.org/) handle local video processing and inspection. Install your own build separately. See [FFmpeg's licensing information](https://ffmpeg.org/legal.html).
 
+## Optional voice tools
+
+The [ElevenLabs plugin](https://github.com/elevenlabs/plugin) connects a supported assistant to ElevenLabs. [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx#setup) by thewh1teagle supports local speech generation. Both are separate from this distribution.
+
 ## Projects to learn from
 
 ZENARA FreeEditor draws on these projects. Each link leads to its own project and terms.

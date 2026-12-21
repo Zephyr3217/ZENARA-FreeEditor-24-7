@@ -71,6 +71,7 @@ Project controls live in the edit plan or Studio. Custom techniques require scen
 
 - **Source** — Keep, lower or mute the original sound. Set different gains for individual shots.
 - **Voice** — Place dialogue and narration at specific times. Align cues and scene changes with the speaking performance.
+- **Character voices** — Choose the ElevenLabs plugin for guided online speech or Kokoro ONNX for a free local voice. Ask “Help me set up character voices.” Pick a voice once per character. FreeEditor keeps your choice in this media folder until you ask to change it. [Voice setup guide](VOICES.md)
 - **Music** — Set a music bed, start time, source offset and level. Use the beat to guide visual timing.
 - **SFX** — Time clicks, chimes, swishes, ambience and Foley to the action. Custom scenes can include stereo panning and synthesized cues.
 - **B-roll** — Added video is silent by default. Add its audio separately when you want to hear it.
