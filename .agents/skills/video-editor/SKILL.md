@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: "Show editing options, open INFORMATION, and guide someone through FreeEditor24/7 when they say idk what to do, I don't have any idea what to do, I'm lost, help me start, or ask for step-by-step help. Plan, create, preview and revise local projects including optional Stickman Mode B animation and Mode C Blender cartoons. Save and reuse 3D characters and default reference images. Coordinate Orchestra team handoffs and specialist tasks."
+description: "Show editing options, open INFORMATION, and guide someone through FreeEditor24/7 when they say Prepare set-up, idk what to do, I don't have any idea what to do, I'm lost, help me start, or ask for step-by-step help. Plan, create, preview and revise local projects including optional Stickman Mode B animation and Mode C Blender cartoons. Save and reuse 3D characters and default reference images. Coordinate Orchestra team handoffs and specialist tasks."
 ---
 
 # FreeEditor24/7 · video editor
@@ -17,7 +17,7 @@ For layers, timed text, SRT/WebVTT, keyframes, sound mixing, cropping, branding 
 
 ## First edit guide in chat
 
-When someone says **“idk what to do”**, **“I don't have any idea what to do”**, “I'm lost”, “Where do I start?” or similar, open the guide **in your reply**, even on a fresh extraction with no settings. Handle a named project as a continuation. A request for help authorizes local read-only orientation. It does not authorize downloading, installing, saving settings, editing, rendering or sharing.
+When someone says **“Prepare set-up”, “idk what to do”**, **“I don't have any idea what to do”**, “I'm lost”, “Where do I start?” or similar, open the guide **in your reply**, even on a fresh extraction with no settings. Handle a named project as a continuation. A request for help authorizes local read-only orientation. It does not authorize downloading, installing, saving settings, editing, rendering or sharing.
 
 1. From the trusted FreeEditor folder check `node --version`. If unavailable or below 22.12, show **First edit guide · 2/6 · Get the tools**, report Node as missing or outdated and the other checks as pending. Explain that Node runs FreeEditor. Offer help locating a compatible existing copy or installing it with permission. If you lack shell access, mark checks as unverified and give just the version command. Never invent results.
 2. With Node available, run `node editor.mjs coach`. Use `node editor.mjs coach NAME` for a known edit or `node editor.mjs route "idk what to do with Mode B"` for layered animation or `node editor.mjs route "idk what to do with Mode C"` for the 3D cartoon. Use `--existing` if they want to resume but have not named an edit. Use the same options for the inline version. These commands check tools, engine dependencies and Studio storage. They expose status labels without local paths. Use trusted tools only. Do not scan unrelated folders or show settings, paths or terminal logs in chat.

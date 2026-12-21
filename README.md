@@ -6,7 +6,17 @@
 
 Free to use, including for monetized videos. Keep the editor files unchanged. Share the official link. Resale and modification of the ZENARA kit are prohibited. You can edit your own projects and videos freely.
 
-Extract the ZIP, then open that folder in a compatible coding assistant. Say **“Open INFORMATION”** to browse cuts, layers, captions, keyframes, sound, 2D and 3D workflows. Try the fictional Pencil Park and Button Bay examples with your own clips. [See editing requests and plan examples](EDIT-OPTIONS.md).
+## Quick start in Codex
+
+1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive.
+2. Open the extracted folder containing `editor.mjs` and `AGENTS.md` in Codex.
+3. Type **“Prepare set-up”** in chat. Follow the tool checks, review any downloads and choose a private media folder outside the editor.
+4. When setup is ready, type **“Open INFORMATION”** to browse editing options.
+5. Put a clip you recorded into your media folder’s `inbox`. Ask for an edit, review it in the browser and request a final MP4 when you’re happy.
+
+Try the fictional [Pencil Park and Button Bay examples](EXAMPLES.md) or [see editing requests and plan examples](EDIT-OPTIONS.md). The editor is free. Your AI assistant may have separate usage fees.
+
+If this helps you make videos, you can [support ZENARA with a PayPal donation](https://www.paypal.com/qrcodes/p2pqrc/ES49VZ5HJ9JLU). Donations are optional. All editing features in this edition work without a donation.
 
 Powered by [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen and contributors. Editing skills draw on [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit) by Nate Herk and contributors. [Full credits](CREDITS.md).
 
@@ -20,7 +30,7 @@ Make a local video edit from your footage, preview it in a browser, then decide 
 
 **Start in chat.** Extract the whole ZIP or clone this repository. Open the folder containing `editor.mjs` in a compatible coding assistant. Send this message, even if you have not set up Studio yet.
 
-> idk what to do
+> Prepare set-up
 
 The **First edit guide** appears in your conversation. The assistant checks your tools, helps with the first missing item and walks you through choosing a private media folder. If Studio is already set up, it takes you straight to your first edit or helps resume an existing one. Type your answer directly in chat. Hosts with inline HTML support can show the interactive guide. Other hosts can show the same checks and next question as text. A check never installs software or creates a project.
 

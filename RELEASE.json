@@ -1,21 +1,22 @@
 {
   "manifest": {
     "edition": "ZENARA FreeEditor 24/7",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "files": {
-      ".agents/skills/video-editor/SKILL.md": "395717c87a300d991b5b80d6456ec168c60277a4b23655b24daa35cd720b5a9e",
+      ".agents/skills/video-editor/SKILL.md": "f9d3ab02e4c00773fb736a0c9d1a9d292bff26f0c524505467d13aaa97290120",
       ".agents/skills/video-editor/agents/openai.yaml": "b3cba193c11bdf58e6e5c47b0e61e0f72d88bab6017592aa44396e93ec688616",
       ".agents/skills/video-editor/assets/first-edit.html": "dd4f22497f6ac5a6bc7a1af6323f51221d36d3045167304611e9f77390667a94",
       ".agents/skills/video-editor/assets/information.html": "fb6cc756e609ab845bdf10aef2664404f15d4d48501e1304a3e1d9a3abd6a25c",
       ".agents/skills/video-editor/assets/procedural-motion.js": "7f3339d17969dca9b4d0851001134d44fccb38a280748311e3833c52112f034d",
       ".agents/skills/video-editor/assets/style-preview.html": "f79bac23feddaa1b8bdceea3dd7b74d30cb1dfb52f0d0b9c91a5b93fde9e3185",
       ".agents/skills/video-editor/references/narration-visuals.md": "c82b22ee35e10130309ff96601119d9817b6433e2b344cad4f51f94d15a054af",
-      ".claude/skills/video-editor/SKILL.md": "5d34d24bb7d522ad687685247975ffe9365d6c459282e74bc69489f64da6dd09",
+      ".claude/skills/video-editor/SKILL.md": "3af522247eeb896f4812c153a10dc36cd0c7f3ea1771f4466e410c537f5762b7",
       ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      ".github/FUNDING.yml": "460f43c80d4fd1e4779b36b3c440331749bf96dcf78a179ca74046c9e036c674",
       ".gitignore": "26833a0749f212e772f804d921633daf156b485a0736fce2defba942cb98c982",
-      "AGENTS.md": "198d4e7ad67520b50ad9c99e5e5b25d29859f9dfe61f513f01fc9baa72184984",
+      "AGENTS.md": "10cf24bf0eedb24933cd305e4c700fa879461bc9d9b061092c688f9eed6fd4fb",
       "CHARACTERS.md": "98393c1f31cc196cc4615baba7c10a4b5eb2c6ce46319c69e135402e9e9c7271",
-      "CLAUDE.md": "0c52de09a47fda3c20d67f5ca2c941cc970b670aaa5df37355e48ea667a7ce88",
+      "CLAUDE.md": "a478a2eb51b091d74f5fae6dc34e1e99413101a75ed636aae32e2aebc2fad304",
       "CREDITS.md": "a6139b621e13335ad2cc02e32c329ba4eefd48a27a0aab5b2e05035860b87a5a",
       "EDIT-OPTIONS.md": "e8fd02aef03898cd0a0a6b751815288a46a20228d8531351a93e4f004b940a4a",
       "EXAMPLES.md": "dc514339ed668941ed58e47ee875d6ccf7b4510499f4acb12a95de66cdaedfef",
@@ -25,7 +26,7 @@
       "MODE-B.md": "b7d5cbaa13ea4ff75a941ae676a1531647c63dc4d7741d69e10b305ec663ca97",
       "MODE-C.md": "8a9d1245699c6b8ea6879b6ea584f6117b19629e79c2bfac6db93a4768a03dae",
       "ORCHESTRA.md": "cebc9cc37fe7b655d66b5a6b82146de6ec07ade843d882d104f496db2c61d7ed",
-      "README.md": "015a9d0ef63d8d43f211ec219858bf16af8fafeda599c4ce55025665bc21c8ca",
+      "README.md": "6dc717e99e2e5632f68c84fc9a93e319e214222410bfbc59596ab906bd606cd6",
       "START-HERE.html": "49d513fe9cbbcad132654b8bd072f722bd00c60321d1df7c910150e7eb97f138",
       "THIRD-PARTY-NOTICES.md": "d5281029685268649f6563376376044b1abdbc4b7d7f67d8f1b6565504984f5b",
       "check.mjs": "ce1b30f34075a6774fee3d45ae80e20a95eb67621b244d2b76bf9aecc283792c",
@@ -73,12 +74,12 @@
       "orchestra/routing.py": "c144d60c32db9f38b564e62c5101fd987b1dd9fdd5f91581daa2007e6c979a48",
       "orchestra/workflow.py": "450301f5d7040c119c88fffc97c8302f3716d3648b582c52263d1dc88ac48e8f",
       "orchestra/workforce.py": "3ef51fb6fc86d8eaacfe52d16ed56a7dcc8b792779c26edbf913e2d4b6f46883",
-      "package.json": "065383613009a234f9f13c3c86791fdda8c6f8cd01ba0ee3955f92160282b390",
+      "package.json": "5552057505fd62351f75bfe65da20bda67006075410024a8e9cf29fbc2778126",
       "preview.mjs": "7a202c2bff920dfcb641de350a142900812534217ed3ca2701619c4c636bfef7",
       "production.mjs": "d84e82a32e391fd12273353774a53791643c4fe113a10e97490d01752a742d88",
       "profiles/examples/general.json": "fff45ff3ba53c548110078daffc0ec5ec79b01624b45b3cc31ca11bca8d4c026",
-      "integrity.mjs": "efa12cd847affc0f66928c8a835a93a51d6da5495bb6305969f4f7622204e4f8"
+      "integrity.mjs": "3a1a2d48354f5fe07048b9f948640473a23e3ff1d7604e1adc3bf1b5e74e1b59"
     }
   },
-  "signature": "Z1akHHShDFKw2WGhJVMcirGq6jl+Ijcxwm9sorcwktteKDwb9ZCWNvERbR8cw3yHTZQwO5r4aAsTw5c8c9MiAQ=="
+  "signature": "29nC428Gopwbb707al1JDvPWY0UKXjYX7A+Y7cswkR6ttWjg9FfGvlEvWY+5sfXhy/vCi74J/isKyjAcjJ2eAw=="
 }
