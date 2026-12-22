@@ -8,7 +8,7 @@ Free to use, including for monetized videos. Keep the editor files unchanged. Sh
 
 ## Quick start in Codex or Claude Code
 
-1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive. Before opening it in an assistant, [verify the extracted folder](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/). Pick the folder that contains `editor.mjs`.
+1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive. Stay online for the first launch of a new release. The editor verifies itself automatically.
 2. Create or open a local project in [Codex](https://chatgpt.com/download/), Claude Code or another assistant that can read files and run commands. When it asks for a folder path, select the extracted folder containing both `editor.mjs` and `AGENTS.md`. If you already created the project, open this folder as its workspace.
 3. Type **“Prepare set-up”** in chat. Review any downloads. At **Private media folder**, accept the suggested location or enter your own full path, such as `D:\VideoEdits` on Windows. Choose a separate local folder outside the editor and cloud sync. Confirm the paths before saving.
 4. When setup is ready, type **“Open INFORMATION”** to browse editing options.
@@ -26,24 +26,24 @@ If this helps you make videos, you can [support ZENARA with a PayPal donation](h
 
 Powered by [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen and contributors. Editing skills draw on [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit) by Nate Herk and contributors. [Full credits](CREDITS.md).
 
-## Verify your download
+## Automatic verification
 
-Use the [official ZENARA verifier](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) in your browser. Check the address before choosing the extracted folder. It should start with `https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/`. A browser may call the folder picker “Upload”. The page reads the files locally, without sending their contents, names, or hashes to a server.
+Start the editor as usual. Each official command checks the release before running. There is no launcher to install. For a check on its own, run `node editor.mjs verify`.
 
-The verifier lives on a separate GitHub Pages branch. It checks the exact release manifest against a trusted list published outside the ZIP, then checks each listed file, including `integrity.mjs`. It never runs the selected files. If you see a mismatch or an unexpected file, stop and extract a fresh official ZIP into an empty folder. Keep your existing work. The check covers the release files at the time of inspection. It cannot certify your settings, dependencies, projects, the host machine or future changes.
+On the first run of each release, FreeEditor retrieves a small signed record from [the official verification site](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/). The request includes the public version number. GitHub receives normal request metadata, including your IP address. Files, hashes from your computer, account details and projects are never uploaded. The response is data only.
 
-### Optional verified launch
+A verified record is kept under `~/.zenara-freeeditor/verification/` in your home folder. Later launches validate the saved signature and installed files again, even offline. There is no background service. The record identifies that release and is not a live revocation list.
 
-For a check before each command, download [zenara-check.mjs](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/zenara-check.mjs) from the official page. Keep this separate copy in a trusted folder **outside** the extracted editor. With Node.js 22.12 or later, open a terminal in the trusted folder and replace `PATH_TO_EDITOR` with the folder containing `editor.mjs`.
+- **First launch offline** — Reconnect and run the command again. Commands stop without a valid record.
+- **Damaged record** — If the record for your version is unreadable or invalid, move just that record out of the verification folder and retry online.
+- **Changed files** — Extract a fresh official ZIP into an empty folder. Keep your original media and projects separate. A failed check never removes or uninstalls anything.
+- **Updating** — Use a fresh folder. Old downloads keep their original startup behavior.
 
-```sh
-node zenara-check.mjs "PATH_TO_EDITOR"
-node zenara-check.mjs "PATH_TO_EDITOR" --run editor.mjs coach
-```
+Every official entry point checks the packaged checker before importing it. The checker verifies the signed file list and every listed file. Extra files in release directories are flagged. Keep private work outside the kit. Local settings, Git metadata, installed tools, caches and dependencies are outside the release check.
 
-The first command only checks files. The second launches the requested command after a successful check of the current edition. A changed file, an unknown release or an earlier edition stops verified launch. Get an updated checker from the official page when updating the kit. No account, payment, upload or background process is required. The downloaded checker works offline.
+### Checking an unfamiliar copy
 
-Normal editor commands retain their separate local signature check at startup. A modified copy can bypass local checks. The external check protects people who use it and cannot remotely disable someone else's copy.
+Before running code from someone else, open the [independent browser check](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) and select only the extracted folder. The check runs on your device. A person who replaces all local startup code can also remove its checks. The independent page can detect changed files without executing them. It cannot remotely disable a modified copy.
 
 ## Start here
 
