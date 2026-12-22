@@ -1,4 +1,4 @@
-import {verifyFolder, limit, current} from './zenara-check.mjs';
+import {verifyFolder, limit, current} from './zenara-check.mjs?v=1.2.1';
 
 const el = id => document.getElementById(id);
 const picker = el('files'), button = el('choose');
@@ -45,9 +45,9 @@ picker.addEventListener('change', async () => {
     const summary = result.checked + ' files · v' + result.version + (result.config ? ' · Local settings excluded' : '');
     if (result.ok) {
       if (result.current) {
-        state('match', 'Release files match', 'Open this folder in your assistant and type “Prepare set-up”.', summary);
+        state('match', 'Release files match', 'Open this folder in your assistant and type “Prepare set-up”. Stay online for the first launch.', summary);
       } else {
-        state('old', 'Earlier release matches', 'Your files match an older release. Download the current ZIP to use verified launch.', summary);
+        state('old', 'Earlier release matches', 'Your files match an older release. Get the current ZIP for automatic verification.', summary);
       }
     } else {
       state('problem', 'Check failed', 'Stop here. Extract a fresh official ZIP into a new folder, then check again. Keep your own projects separate.');

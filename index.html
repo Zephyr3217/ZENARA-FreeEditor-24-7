@@ -8,7 +8,7 @@
 <title>Verify your download · ZENARA FreeEditor 24/7</title>
 <link rel="icon" href="zenara.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=1.2.1"></script>
 </head>
 <body>
 <header>
@@ -60,11 +60,13 @@
       <p>The official page holds a separate list of release fingerprints. It checks <code>RELEASE.json</code> first, then every listed file, including the editor’s own checker. Files in the selected folder never run here.</p>
       <p>Use a clean extraction. Extra files are flagged except for <code>editor.local.json</code>, Git metadata and common operating system files. The result covers this selection at this moment. It does not certify settings, installed tools or your computer.</p>
     </details>
-    <details id="launch"><summary>Check before each launch</summary>
+    <details id="launch"><summary>How does automatic verification work?</summary>
+      <p>Start FreeEditor normally. The first command for a new release needs internet to obtain a signed release record from this site. Later commands verify the saved record and installed files locally, including the checker. Missing or altered files stop startup.</p>
+      <p>Use <code>node editor.mjs verify</code> to check without starting setup. For extra assurance before running an unfamiliar download, use the browser check above or the standalone checker below.</p>
       <p>Save the standalone checker in a trusted folder outside FreeEditor. Use Node.js 22.12 or later. In a terminal in that trusted folder, replace <code>PATH_TO_EDITOR</code> with the path to the extracted editor.</p>
-      <a href="zenara-check.mjs" download="zenara-check.mjs">Download zenara-check.mjs ↓</a>
+      <a href="zenara-check.mjs?v=1.2.1" download="zenara-check.mjs">Download zenara-check.mjs ↓</a>
       <pre><code>node zenara-check.mjs "PATH_TO_EDITOR" --run editor.mjs coach</code></pre>
-      <p>The offline launcher checks the kit before running a command. A mismatch stops the launch. Get a fresh checker after updating the editor.</p>
+      <p>The standalone checker runs offline. Starting the editor still requires a valid release record. Download a fresh checker when you update FreeEditor.</p>
     </details>
   </section>
 </main>

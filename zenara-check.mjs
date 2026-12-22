@@ -1,6 +1,7 @@
 // ZENARA FreeEditor external verifier. This file is published separately from the kit.
 // Keep it in a trusted folder. This module has no third-party dependencies.
 const releases = new Map([
+  ['6396d6b448d3d4863a310be468774f3a4801ee5cbee7493381577ac555513d9e', '1.2.1'],
   ['ec4b263a06761f85c1754a26601810218edb82c74fc40e793e1cc7dde3ee56c9', '1.1.1'],
   ['1d3eba5971ef50201201a4459b37f7987a6a3d322bcf2f644a549ecd37db4bdc', '1.1.0'],
   ['3a7f571db26162c40d9aa43e1eab7ffa98d8e855c43ef3c96c53fc0a23e470d6', '1.0.1'],
