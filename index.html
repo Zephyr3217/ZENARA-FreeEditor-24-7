@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Verify your download · ZENARA FreeEditor 24/7</title>
+<link rel="icon" href="zenara.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="zenara.svg" alt="" width="33" height="33"><div>ZENARA <span>FreeEditor 24/7</span></div></div>
+  <a class="repo" href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <section id="check" data-state="ready" aria-labelledby="title">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 330 175" width="330" height="175" fill="none">
+       <defs>
+        <linearGradient id="folder" x1="109" y1="68" x2="173" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#37bec6"/><stop offset="1" stop-color="#12634d"/></linearGradient>
+        <linearGradient id="paper" x1="133" y1="11" x2="161" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#fbfcf1"/><stop offset="1" stop-color="#96b7be"/></linearGradient>
+        <linearGradient id="skin" x1="98" y1="53" x2="178" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#63f2e7"/><stop offset="1" stop-color="#14b77b"/></linearGradient>
+       </defs>
+       <path d="M63 61v-22h23m159 0h23v22M63 114v22h23m159 0h23v-22" stroke="currentColor" stroke-width="1.5"/>
+       <g transform="rotate(-6 165 83)">
+        <path d="M91 49Q91 39 101 39H135L151 52H223Q231 52 231 61V136H92Z" fill="url(#folder)" stroke="#9afae6"/>
+        <g transform="rotate(14 169 91)"><rect x="128" y="26" width="88" height="96" rx="5" fill="#a594ff"/></g>
+        <g transform="rotate(6 169 91)"><rect x="115" y="27" width="89" height="96" rx="5" fill="url(#paper)"/>
+        <path d="M130 42H165M130 51H186M130 60H179" stroke="#42646a" stroke-width="3" stroke-linecap="round"/></g>
+        <path d="M92 131L82 75Q81 67 90 67H226Q235 67 236 75L244 130Q245 141 235 141H104Q94 141 92 131Z" fill="url(#skin)" stroke="#94fbdb" stroke-width="1.5"/>
+        <path d="M148 91L176 91L163 104L181 104L153 123L164 110L146 110L161 97L148 97Z" fill="#05322b" opacity=".85"/>
+       </g>
+       <g class="badge"><circle cx="225" cy="124" r="24" fill="#0c1516" stroke="currentColor" stroke-width="2.5"/>
+       <path class="glass" d="M232 131l6 6M232 121a10 10 0 1 1-20 0a10 10 0 1 1 20 0Z"/>
+       <path class="tick" d="M212 124l8 8 16-17"/><path class="warn" d="M225 111v15m0 9v1"/></g>
+       <path class="scan" d="M54 91H276" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    <div id="label">Official release check</div>
+    <h1 id="title">Verify your download</h1>
+    <p id="guide">Choose the extracted FreeEditor folder containing <code>editor.mjs</code>. We’ll compare the files with the official release before you run it.</p>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <ul id="issues" hidden></ul>
+    <div class="actions">
+      <input id="files" type="file" webkitdirectory multiple hidden>
+      <button id="choose" type="button" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 19V5h6l3 3h9v3M3 19l3-8h16l-3 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Choose folder</span></button>
+      <a id="fresh" href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip" hidden>Download a fresh ZIP ↗</a>
+    </div>
+    <p class="privacy">Your files stay on this device. Nothing is uploaded.</p>
+    <noscript>Enable JavaScript to use the verifier.</noscript>
+  </section>
+  <section id="help" aria-label="Verification help">
+    <details><summary>Why does my browser say “Upload”?</summary>
+      <p>That’s the browser’s folder picker. The page checks the selected files in memory. It sends no names, contents or checksums to a server. Choose only the extracted kit, never your media folder.</p>
+    </details>
+    <details><summary>What does this check cover?</summary>
+      <p>The official page holds a separate list of release fingerprints. It checks <code>RELEASE.json</code> first, then every listed file, including the editor’s own checker. Files in the selected folder never run here.</p>
+      <p>Use a clean extraction. Extra files are flagged except for <code>editor.local.json</code>, Git metadata and common operating system files. The result covers this selection at this moment. It does not certify settings, installed tools or your computer.</p>
+    </details>
+    <details id="launch"><summary>Check before each launch</summary>
+      <p>Save the standalone checker in a trusted folder outside FreeEditor. Use Node.js 22.12 or later. In a terminal in that trusted folder, replace <code>PATH_TO_EDITOR</code> with the path to the extracted editor.</p>
+      <a href="zenara-check.mjs" download="zenara-check.mjs">Download zenara-check.mjs ↓</a>
+      <pre><code>node zenara-check.mjs "PATH_TO_EDITOR" --run editor.mjs coach</code></pre>
+      <p>The offline launcher checks the kit before running a command. A mismatch stops the launch. Get a fresh checker after updating the editor.</p>
+    </details>
+  </section>
+</main>
+<footer><span>ZENARA FreeEditor 24/7</span><a href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/tree/gh-pages">Verifier source ↗</a></footer>
+</body>
+</html>
