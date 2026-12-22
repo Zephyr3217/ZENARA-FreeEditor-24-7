@@ -8,7 +8,7 @@
 <title>Verify your download · ZENARA FreeEditor 24/7</title>
 <link rel="icon" href="zenara.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs?v=1.2.1"></script>
+<script type="module" src="app.mjs?v=1.2.2"></script>
 </head>
 <body>
 <header>
@@ -50,6 +50,7 @@
       <a id="fresh" href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip" hidden>Download a fresh ZIP ↗</a>
     </div>
     <p class="privacy">Your files stay on this device. Nothing is uploaded.</p>
+    <p class="privacy">Prefer a Git download? <a href="powershell/">Start with PowerShell →</a></p>
     <noscript>Enable JavaScript to use the verifier.</noscript>
   </section>
   <section id="help" aria-label="Verification help">
@@ -64,7 +65,7 @@
       <p>Start FreeEditor normally. The first command for a new release needs internet to obtain a signed release record from this site. Later commands verify the saved record and installed files locally, including the checker. Missing or altered files stop startup.</p>
       <p>Use <code>node editor.mjs verify</code> to check without starting setup. For extra assurance before running an unfamiliar download, use the browser check above or the standalone checker below.</p>
       <p>Save the standalone checker in a trusted folder outside FreeEditor. Use Node.js 22.12 or later. In a terminal in that trusted folder, replace <code>PATH_TO_EDITOR</code> with the path to the extracted editor.</p>
-      <a href="zenara-check.mjs?v=1.2.1" download="zenara-check.mjs">Download zenara-check.mjs ↓</a>
+      <a href="zenara-check.mjs?v=1.2.2" download="zenara-check.mjs">Download zenara-check.mjs ↓</a>
       <pre><code>node zenara-check.mjs "PATH_TO_EDITOR" --run editor.mjs coach</code></pre>
       <p>The standalone checker runs offline. Starting the editor still requires a valid release record. Download a fresh checker when you update FreeEditor.</p>
     </details>

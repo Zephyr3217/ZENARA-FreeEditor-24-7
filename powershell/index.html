@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PowerShell quick start · ZENARA FreeEditor 24/7</title>
+<link rel="icon" href="../zenara.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="start.css?v=1.2.2">
+<script type="module" src="start.mjs?v=1.2.2"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="../zenara.svg" alt="" width="33" height="33"><div>ZENARA <span>FreeEditor 24/7</span></div></div>
+  <a class="repo" href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <div id="label">Windows &nbsp; / &nbsp; v1.2.2</div>
+  <h1>Start with PowerShell</h1>
+  <p>Get FreeEditor directly from GitHub. You’ll need <a href="https://nodejs.org/">Node.js 22.12+</a> and <a href="https://git-scm.com/downloads/win">Git for Windows</a>. Stay online for your first run.</p>
+  <fieldset hidden>
+    <legend>Where do you want to finish setup?</legend>
+    <label><input type="radio" name="mode" value="--start" checked> Chat setup</label>
+    <label><input type="radio" name="mode" value="--setup"> Terminal setup</label>
+  </fieldset>
+  <section aria-label="PowerShell command">
+    <div class="bar">
+      <span><b aria-hidden="true">❯_</b> PowerShell</span>
+      <button hidden type="button" id="copy">Copy PowerShell</button>
+    </div>
+    <pre><code id="command">&amp; {
+  $ErrorActionPreference = 'Stop'
+  if (!(Get-Command node.exe -ErrorAction Ignore)) { throw 'Install Node.js 22.12+ and reopen PowerShell.' }
+  $folder = Join-Path $HOME 'ZENARA'
+  $file = Join-Path $folder 'start-1.2.2.mjs'
+  $site = 'https://zephyr3217.github.io/ZENARA-FreeEditor-24-7'
+  $sha = '0438F60F2DEB2FB8B7AB776798B91DF66BABD7B287CD3AD0F6A9102BB07E4E8A'
+  if (!(Test-Path -LiteralPath $file)) {
+    [IO.Directory]::CreateDirectory($folder) | Out-Null
+    Invoke-WebRequest -UseBasicParsing "$site/zenara-check.mjs?v=1.2.2" -OutFile $file
+  }
+  $hash = [Security.Cryptography.SHA256]::Create()
+  try { $bytes = $hash.ComputeHash([IO.File]::ReadAllBytes($file)) } finally { $hash.Dispose() }
+  if ([BitConverter]::ToString($bytes).Replace('-', '') -ne $sha) {
+    throw "Launcher check failed. Keep $file aside and get the latest block from $site/powershell/"
+  }
+  node.exe $file --start
+  if ($LASTEXITCODE -ne 0) { throw 'FreeEditor stopped. Check the message above.' }
+}</code></pre>
+  </section>
+  <div id="status" role="status"></div>
+  <noscript>Select the entire block and copy it. For terminal setup, change the last argument from <code>--start</code> to <code>--setup</code>.</noscript>
+  <ol>
+    <li>Review the block. Paste it into a regular PowerShell window and press <kbd>Enter</kbd>.</li>
+    <li id="chat">After verification, open the printed <strong>Project folder</strong> in your coding assistant. Type <strong>“Prepare set-up”</strong>.</li>
+    <li id="terminal" hidden>Follow the terminal prompts. Check each path and choose a private media folder outside FreeEditor. Confirm before saving. See the <a href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7#1-prepare-your-computer">tool guide</a> for missing dependencies.</li>
+  </ol>
+  <details>
+    <summary>What gets saved?</summary>
+    <p>The first run saves a <a href="../zenara-check.mjs?v=1.2.2">separate launcher</a> in <code>$HOME\ZENARA</code> and checks its SHA-256 fingerprint. Git downloads FreeEditor into <code>$HOME\ZENARA\FreeEditor-1.2.2</code>. Setup checks the installed files before running any editor command. The editor also saves a signed release record under <code>$HOME\.zenara-freeeditor</code>.</p>
+    <p>GitHub receives normal network requests for the download and the release record. Your projects stay on your computer. This block leaves existing editor files in place and never installs system tools.</p>
+  </details>
+  <details>
+    <summary>Can I use it again offline?</summary>
+    <p>Yes. Save this block and run it again after a successful first run. It rechecks the launcher and the release files. You’ll still need internet to download missing tools or use online services.</p>
+    <p>If the check fails, use a fresh official copy. Keep your work and any existing installation separate. Only use trusted local settings and tools. A check cannot control code someone runs outside this launcher.</p>
+  </details>
+</main>
+<footer><a href="../">Verify a folder</a><a href="https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip">Download ZIP ↓</a></footer>
+</body>
+</html>
