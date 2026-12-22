@@ -2,19 +2,27 @@
 
 **Edit in chat. Preview in your browser. Keep your footage on your computer.**
 
-[Download ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) · [Check your download](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) · [Editing options](INFORMATION.md) · [Two practice ideas](EXAMPLES.md) · [Free-use terms](LICENSE)
+[Windows PowerShell](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/powershell/) · [Download ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) · [Check your download](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) · [Editing options](INFORMATION.md) · [Two practice ideas](EXAMPLES.md) · [Free-use terms](LICENSE)
 
 Free to use, including for monetized videos. Keep the editor files unchanged. Share the official link. Resale and modification of the ZENARA kit are prohibited. You can edit your own projects and videos freely.
 
-## Quick start in Codex or Claude Code
+## Start in your assistant
 
-1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive. Stay online for the first launch of a new release. The editor verifies itself automatically.
-2. Create or open a local project in [Codex](https://chatgpt.com/download/), Claude Code or another assistant that can read files and run commands. When it asks for a folder path, select the extracted folder containing both `editor.mjs` and `AGENTS.md`. If you already created the project, open this folder as its workspace.
+1. Choose [PowerShell on Windows](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/powershell/) for a guided download with Git, or [download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive. Stay online for the first launch of a new release. The editor verifies itself automatically.
+2. Create or open a local project in [Codex](https://chatgpt.com/download/), Claude Code or another assistant that can read files and run commands. When it asks for a folder path, select the folder printed by PowerShell or the extracted folder containing both `editor.mjs` and `AGENTS.md`. If you already created the project, open this folder as its workspace.
 3. Type **“Prepare set-up”** in chat. Review any downloads. At **Private media folder**, accept the suggested location or enter your own full path, such as `D:\VideoEdits` on Windows. Choose a separate local folder outside the editor and cloud sync. Confirm the paths before saving.
 4. When setup is ready, type **“Open INFORMATION”** to browse editing options.
 5. Put a clip you recorded into your media folder’s `inbox`. Ask for an edit, review it in the browser and request a final MP4 when you’re happy.
 
 After you create a video project, find it under `projects/<project-name>` in your chosen media folder. Finished MP4s go in `outbox`. Try the fictional [Pencil Park and Button Bay examples](EXAMPLES.md) or [see editing requests and plan examples](EDIT-OPTIONS.md). The editor is free. Your AI assistant may have separate usage fees.
+
+### Windows PowerShell without a ZIP
+
+Open the [PowerShell quick start](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/powershell/) on your computer. Review the block, choose **Copy PowerShell**, and paste it into a normal PowerShell window. You need [Node.js 22.12+](https://nodejs.org/) and [Git for Windows](https://git-scm.com/downloads/win). Stay online for the first run.
+
+The command checks a separate launcher, clones the official repository to `$HOME\ZENARA\FreeEditor-1.2.2` and checks the release before running the editor’s readiness guide. It prints your project folder and any missing tools. It leaves your media and existing projects alone. Open that folder in your assistant and say **Prepare set-up**. To stay in PowerShell, use **Terminal setup** on the same page.
+
+Run the same block again to check the saved launcher and files locally. It stops if protected files changed, even if someone replaced both the startup script and its checker. This protection applies while using that trusted block. Someone controlling a computer can still choose to run different code. Only use your own trusted settings and tools. Use a fresh version folder when you update.
 
 ### Add character voices
 
@@ -28,7 +36,7 @@ Powered by [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen an
 
 ## Automatic verification
 
-Start the editor as usual. Each official command checks the release before running. There is no launcher to install. For a check on its own, run `node editor.mjs verify`.
+Start the editor as usual. Each official command checks the release before running. The regular commands work on their own. The PowerShell option adds an independent check before startup. For a check on its own, run `node editor.mjs verify`.
 
 On the first run of each release, FreeEditor retrieves a small signed record from [the official verification site](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/). The request includes the public version number. GitHub receives normal request metadata, including your IP address. Files, hashes from your computer, account details and projects are never uploaded. The response is data only.
 
@@ -49,7 +57,7 @@ Before running code from someone else, open the [independent browser check](http
 
 Make a local video edit from your footage, preview it in a browser, then decide when to export an MP4. Use a compatible coding assistant for guided editing or run the basic editor from a terminal. The download includes the editor, local instructions and an interactive guide. You supply the media, runtime tools and any assistant you want to use.
 
-**Start in chat.** Extract the whole ZIP or clone this repository. Open the folder containing `editor.mjs` in a compatible coding assistant. Send this message, even if you have not set up Studio yet.
+**Start in chat.** Use the PowerShell quick start above, extract the whole ZIP or clone this repository. Open the folder containing `editor.mjs` in a compatible coding assistant. Send this message, even if you have not set up Studio yet.
 
 > Prepare set-up
 

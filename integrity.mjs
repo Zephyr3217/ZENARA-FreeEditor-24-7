@@ -8,8 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {get} from 'node:https';
 import * as tls from 'node:tls';
 
-const key="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAOw4UJropDPEjL1C6T/TPGAdYEMxeJAQKkepTWc9sGT0=\n-----END PUBLIC KEY-----\n";
-const version="1.2.1";
+const key="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6D7/Doc5mbZF3r0epQf5Q8hJFf4tUFuuNrXHMOEXWls=\n-----END PUBLIC KEY-----\n";
+const version="1.2.2";
 const endpoint='https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/releases/'+version+'.json';
 const root=import.meta.dirname;
 const help='https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7';
