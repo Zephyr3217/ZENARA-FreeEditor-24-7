@@ -2,13 +2,13 @@
 
 **Edit in chat. Preview in your browser. Keep your footage on your computer.**
 
-[Download ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) · [Editing options](INFORMATION.md) · [Two practice ideas](EXAMPLES.md) · [Free-use terms](LICENSE)
+[Download ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) · [Check your download](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) · [Editing options](INFORMATION.md) · [Two practice ideas](EXAMPLES.md) · [Free-use terms](LICENSE)
 
 Free to use, including for monetized videos. Keep the editor files unchanged. Share the official link. Resale and modification of the ZENARA kit are prohibited. You can edit your own projects and videos freely.
 
 ## Quick start in Codex or Claude Code
 
-1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive.
+1. [Download the ZIP](https://github.com/Zephyr3217/ZENARA-FreeEditor-24-7/archive/refs/heads/main.zip) and extract the whole archive. Before opening it in an assistant, [verify the extracted folder](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/). Pick the folder that contains `editor.mjs`.
 2. Create or open a local project in [Codex](https://chatgpt.com/download/), Claude Code or another assistant that can read files and run commands. When it asks for a folder path, select the extracted folder containing both `editor.mjs` and `AGENTS.md`. If you already created the project, open this folder as its workspace.
 3. Type **“Prepare set-up”** in chat. Review any downloads. At **Private media folder**, accept the suggested location or enter your own full path, such as `D:\VideoEdits` on Windows. Choose a separate local folder outside the editor and cloud sync. Confirm the paths before saving.
 4. When setup is ready, type **“Open INFORMATION”** to browse editing options.
@@ -28,7 +28,22 @@ Powered by [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen an
 
 ## Verify your download
 
-Get the public release directly from this repository. Once Node.js is available, run `node integrity.mjs` in the extracted folder. The official commands check signed file hashes locally at startup. Missing or changed release files stop the command. Download a fresh copy into a new folder if that happens. The check never deletes files, reports anything online or watches your computer. It covers shipped files only. Settings, installed dependencies and your work stay separate. A local check cannot vouch for a replaced verifier.
+Use the [official ZENARA verifier](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/) in your browser. Check the address before choosing the extracted folder. It should start with `https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/`. A browser may call the folder picker “Upload”. The page reads the files locally, without sending their contents, names, or hashes to a server.
+
+The verifier lives on a separate GitHub Pages branch. It checks the exact release manifest against a trusted list published outside the ZIP, then checks each listed file, including `integrity.mjs`. It never runs the selected files. If you see a mismatch or an unexpected file, stop and extract a fresh official ZIP into an empty folder. Keep your existing work. The check covers the release files at the time of inspection. It cannot certify your settings, dependencies, projects, the host machine or future changes.
+
+### Optional verified launch
+
+For a check before each command, download [zenara-check.mjs](https://zephyr3217.github.io/ZENARA-FreeEditor-24-7/zenara-check.mjs) from the official page. Keep this separate copy in a trusted folder **outside** the extracted editor. With Node.js 22.12 or later, open a terminal in the trusted folder and replace `PATH_TO_EDITOR` with the folder containing `editor.mjs`.
+
+```sh
+node zenara-check.mjs "PATH_TO_EDITOR"
+node zenara-check.mjs "PATH_TO_EDITOR" --run editor.mjs coach
+```
+
+The first command only checks files. The second launches the requested command after a successful check of the current edition. A changed file, an unknown release or an earlier edition stops verified launch. Get an updated checker from the official page when updating the kit. No account, payment, upload or background process is required. The downloaded checker works offline.
+
+Normal editor commands retain their separate local signature check at startup. A modified copy can bypass local checks. The external check protects people who use it and cannot remotely disable someone else's copy.
 
 ## Start here
 

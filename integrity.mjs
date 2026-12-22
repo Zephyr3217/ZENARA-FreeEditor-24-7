@@ -4,7 +4,7 @@ import {createHash, verify} from 'node:crypto';
 import {resolve, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const releaseKey="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEArdphT3YHlI5mQnbwtplgGrWyN+UqDqlS7QM9CKO6WxY=\n-----END PUBLIC KEY-----\n";
+const releaseKey="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAG1B6IpDyqb2r7aq9q6sJ6XeQG80ovmSK49oh2rUqGzs=\n-----END PUBLIC KEY-----\n";
 const root=import.meta.dirname;
 function verifyFiles(){
   const release=JSON.parse(readFileSync(join(root,'RELEASE.json'),'utf8'));

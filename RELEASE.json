@@ -1,9 +1,9 @@
 {
   "manifest": {
     "edition": "ZENARA FreeEditor 24/7",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "files": {
-      ".agents/skills/video-editor/SKILL.md": "b21cf504f3a03584e5f8ea9ff54619f26e16966cac75ad822c6869b3b2468413",
+      ".agents/skills/video-editor/SKILL.md": "f95dd66cf8838bd2671c12a0bb4f66bbbdbb259a4f5640c0fb3bf98d1f31cf86",
       ".agents/skills/video-editor/agents/openai.yaml": "b3cba193c11bdf58e6e5c47b0e61e0f72d88bab6017592aa44396e93ec688616",
       ".agents/skills/video-editor/assets/first-edit.html": "dd4f22497f6ac5a6bc7a1af6323f51221d36d3045167304611e9f77390667a94",
       ".agents/skills/video-editor/assets/information.html": "fb6cc756e609ab845bdf10aef2664404f15d4d48501e1304a3e1d9a3abd6a25c",
@@ -14,9 +14,9 @@
       ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
       ".github/FUNDING.yml": "460f43c80d4fd1e4779b36b3c440331749bf96dcf78a179ca74046c9e036c674",
       ".gitignore": "26833a0749f212e772f804d921633daf156b485a0736fce2defba942cb98c982",
-      "AGENTS.md": "ee89311d1a138348740c3535ecd51ea72b716fb19ca58d1cb0f99445b4c21254",
+      "AGENTS.md": "48b0d06a2a327697196ce2ac1ed8f14e60f1a908f31f4b1d739cfc2e6f46b9e4",
       "CHARACTERS.md": "37d81c4f65efa3633db01981b3e1f1586237f9279e02de2e3be67de548e0a034",
-      "CLAUDE.md": "992474877d7cd430c326f0cb5f283fbca6212b5903f7800c1ed965bf2b753fc2",
+      "CLAUDE.md": "f3dac56a65bc5846ea5ca7a9613fecf6fb448f0406c05a1ea74a0853da962fd3",
       "CREDITS.md": "2dfef9c2b29df72a0431f354945e28f8d9f7ad7a79ec08ada6b4ada64e348b27",
       "EDIT-OPTIONS.md": "e8fd02aef03898cd0a0a6b751815288a46a20228d8531351a93e4f004b940a4a",
       "EXAMPLES.md": "dc514339ed668941ed58e47ee875d6ccf7b4510499f4acb12a95de66cdaedfef",
@@ -26,7 +26,7 @@
       "MODE-B.md": "b7d5cbaa13ea4ff75a941ae676a1531647c63dc4d7741d69e10b305ec663ca97",
       "MODE-C.md": "8a9d1245699c6b8ea6879b6ea584f6117b19629e79c2bfac6db93a4768a03dae",
       "ORCHESTRA.md": "cebc9cc37fe7b655d66b5a6b82146de6ec07ade843d882d104f496db2c61d7ed",
-      "README.md": "d97421d207b13adc84de3d7c0befbb96cb408f2a5df3ee58d575aae2d502e18f",
+      "README.md": "ad8d4a000955391ca66253d8ca4d42dd835f2c2e9482876987f0ca21ee2a914f",
       "START-HERE.html": "783ec248d41eca4d0c2841514e7bb8a96d015d96421bbed00eb344d5a6399a0f",
       "THIRD-PARTY-NOTICES.md": "d5281029685268649f6563376376044b1abdbc4b7d7f67d8f1b6565504984f5b",
       "VOICES.md": "fcb240b0ce383cac77b971e8b045666c4af9f93ff3bdf20e75f6a2e1bd4fe489",
@@ -75,13 +75,13 @@
       "orchestra/routing.py": "c144d60c32db9f38b564e62c5101fd987b1dd9fdd5f91581daa2007e6c979a48",
       "orchestra/workflow.py": "450301f5d7040c119c88fffc97c8302f3716d3648b582c52263d1dc88ac48e8f",
       "orchestra/workforce.py": "3ef51fb6fc86d8eaacfe52d16ed56a7dcc8b792779c26edbf913e2d4b6f46883",
-      "package.json": "ed334fa1c5b0be46bb53f17ccf62ee63c959d8e95a78e6a1c439723da8116bdf",
+      "package.json": "fdb644f309cd50627b9a1f745c45815d75c1e0bc9b47c1cc0257f48fb8a5c12a",
       "preview.mjs": "7a202c2bff920dfcb641de350a142900812534217ed3ca2701619c4c636bfef7",
       "production.mjs": "d84e82a32e391fd12273353774a53791643c4fe113a10e97490d01752a742d88",
       "profiles/examples/general.json": "fff45ff3ba53c548110078daffc0ec5ec79b01624b45b3cc31ca11bca8d4c026",
       "voices.mjs": "9ee5479585735406bb10543943654e794c714746dcb89cd613b0669063e2062f",
-      "integrity.mjs": "c976a99ec6442464c3678dfffe4388acc909e037fd824425393f9c542a9a7356"
+      "integrity.mjs": "5821042b894bb2cad815fa5371e7cb3704b91ff61450c2747f35b5c440395cdd"
     }
   },
-  "signature": "zFwfSOSxHQNq36bx2roO1kQrI0yQbGZ/AGBR4up8JxGTSLX1Armyu1oihBO/FO8grjSP6JwT+O5E4iDYPrE1DA=="
+  "signature": "9LSP/htQ9RULDvwaTIvmh4l04Oh2EpstKypRWH1ktb+Y/FK18Lcuvpx6OM2v6N/EgbASw1JUrdJPuYl2B70bCw=="
 }
